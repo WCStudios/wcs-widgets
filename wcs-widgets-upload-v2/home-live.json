@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30T17:20:05.576Z",
+ "updated": "2026-11-30T21:50:48.554Z",
  "source": "worker",
  "tasks": {
-  "open": 32,
-  "inPost": 16,
-  "overdue": 11
+  "open": 30,
+  "inPost": 14,
+  "overdue": 9
  },
  "mostOverdue": {
   "name": "Cascade CBX - 2026 Andrew Fisher Spot",
@@ -13,9 +13,9 @@
  },
  "pings": [
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Walser Automotive",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "Walser - 2026 Metropolitan Ford + Suburban Chevrolet Drone Spots",
    "id": "410421efc76681a5b941c864d18b6ea4",
    "ago": "10d"
