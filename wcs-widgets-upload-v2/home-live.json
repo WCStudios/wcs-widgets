@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-30T21:50:48.554Z",
+ "updated": "2026-11-30T23:16:01.627Z",
  "source": "worker",
  "tasks": {
-  "open": 30,
+  "open": 29,
   "inPost": 14,
   "overdue": 9
  },
@@ -12,6 +12,14 @@
   "days": 80
  },
  "pings": [
+  {
+   "kind": "review",
+   "who": "Tradition Capital Bank",
+   "what": "is reviewing",
+   "task": "TCB - 2026 The Well Event (Interlachen)",
+   "id": "3f3421efc76681129c64ef6b0b1e22f9",
+   "ago": "today"
+  },
   {
    "kind": "del",
    "who": "Walser Automotive",
@@ -27,14 +35,6 @@
    "task": "MN Wild - 2026 Get Wild Anywhere Forest Ranger Shoot",
    "id": "408421efc7668109813adf4c4d9b0995",
    "ago": "10d"
-  },
-  {
-   "kind": "del",
-   "who": "Walser Automotive",
-   "what": "delivered",
-   "task": "Walser - 2026 Veterans at Walser License Plate Video",
-   "id": "3ed421efc76681479561f440651e8421",
-   "ago": "13d"
   }
  ],
  "nextShoot": {
