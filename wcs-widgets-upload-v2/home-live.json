@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30T06:03:11.622Z",
+ "updated": "2026-11-30T17:15:05.787Z",
  "source": "worker",
  "tasks": {
-  "open": 33,
-  "inPost": 17,
-  "overdue": 12
+  "open": 32,
+  "inPost": 16,
+  "overdue": 11
  },
  "mostOverdue": {
   "name": "Cascade CBX - 2026 Andrew Fisher Spot",
