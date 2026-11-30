@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T17:15:05.787Z",
+ "updated": "2026-11-30T17:20:05.576Z",
  "source": "worker",
  "tasks": {
   "open": 32,
@@ -38,9 +38,9 @@
   }
  ],
  "nextShoot": {
-  "name": "Walser - 2026 Freeway Ford Dealership Video",
-  "id": "417421efc76681628a50cc9f3e5723aa",
-  "date": "2026-12-01",
+  "name": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
+  "id": "413421efc766817084f7cb016061196c",
+  "date": "2026-12-05",
   "time": "10:00 AM"
  }
 }
