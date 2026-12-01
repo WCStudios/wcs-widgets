@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T19:34:09.182Z",
+ "updated": "2026-12-01T19:39:11.783Z",
  "source": "worker",
  "tasks": {
   "open": 28,
-  "inPost": 13,
+  "inPost": 12,
   "overdue": 7
  },
  "mostOverdue": {
