@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T18:54:03.418Z",
+ "updated": "2026-12-01T19:34:09.182Z",
  "source": "worker",
  "tasks": {
-  "open": 29,
-  "inPost": 14,
-  "overdue": 8
+  "open": 28,
+  "inPost": 13,
+  "overdue": 7
  },
  "mostOverdue": {
   "name": "Cascade CBX - 2026 Andrew Fisher Spot",
@@ -29,12 +29,12 @@
    "ago": "11d"
   },
   {
-   "kind": "review",
-   "who": "Minnesota Wild",
-   "what": "is reviewing",
-   "task": "MN Wild - 2026 Get Wild Anywhere Forest Ranger Shoot",
-   "id": "408421efc7668109813adf4c4d9b0995",
-   "ago": "11d"
+   "kind": "del",
+   "who": "Walser Automotive",
+   "what": "delivered",
+   "task": "Walser - 2026 Veterans at Walser License Plate Video",
+   "id": "3ed421efc76681479561f440651e8421",
+   "ago": "14d"
   }
  ],
  "nextShoot": {
