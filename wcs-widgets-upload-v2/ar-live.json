@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T22:19:18.005Z",
+ "updated": "2026-12-01T22:19:33.175Z",
  "source": "worker",
  "nextNumber": "196",
  "ar": [
@@ -139,39 +139,6 @@
    "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc7668145a909e510f5e64aae",
-   "pdfUrl": null,
-   "pdfSource": "live"
-  },
-  {
-   "notionPageId": "405421ef-c766-813a-a493-e84f2915edcd",
-   "name": "Minnesota Wild - Invoice 193 - MN Wild - 2026 Hockey Fights Cancer",
-   "client": "Minnesota Wild",
-   "project": "MN Wild - 2026 Hockey Fights Cancer",
-   "terms": "Net 15",
-   "items": [
-    {
-     "description": "Production day — full day",
-     "detail": "On-site capture, crew and camera package.",
-     "qty": 1,
-     "unit": "day",
-     "rate": 1500
-    },
-    {
-     "description": "Editing and post production",
-     "detail": "Post production of 2 brand films",
-     "qty": 8,
-     "unit": "hr",
-     "rate": 125
-    }
-   ],
-   "threaded": true,
-   "amount": 2500,
-   "status": "Sent",
-   "invoiceDate": "2026-10-26",
-   "dueDate": "2026-11-10",
-   "daysOverdue": 21,
-   "bucket": "1-30 days",
-   "notionUrl": "https://app.notion.com/405421efc766813aa493e84f2915edcd",
    "pdfUrl": null,
    "pdfSource": "live"
   },
@@ -909,7 +876,7 @@
   },
   {
    "bucket": "1-30 days",
-   "amount": 9750
+   "amount": 7250
   },
   {
    "bucket": "Not yet due",
@@ -922,20 +889,16 @@
    "amount": 25000
   },
   {
-   "client": "Minnesota Wild",
-   "amount": 2500
-  },
-  {
    "client": "Tripine Creative",
    "amount": 2375
   }
  ],
  "summary": {
-  "arTotal": 29875,
-  "arSent": 29875,
+  "arTotal": 27375,
+  "arSent": 27375,
   "arDraft": 0,
-  "arOverdue": 27500,
-  "arCount": 10,
+  "arOverdue": 25000,
+  "arCount": 9,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
