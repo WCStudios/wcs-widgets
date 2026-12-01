@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-22T02:10:38.945Z",
+ "updated": "2026-12-01T22:19:18.005Z",
  "source": "worker",
- "nextNumber": "195",
+ "nextNumber": "196",
  "ar": [
   {
    "notionPageId": "416421ef-c766-81f3-aa9e-e8d276d9e656",
@@ -30,7 +30,7 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 12,
+   "daysOverdue": 21,
    "bucket": "1-30 days",
    "notionUrl": "https://app.notion.com/416421efc76681f3aa9ee8d276d9e656",
    "pdfUrl": null,
@@ -70,7 +70,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766813989efdc1968670f48",
    "pdfUrl": null,
@@ -103,7 +103,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766814c8056c09d5810c389",
    "pdfUrl": null,
@@ -136,7 +136,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc7668145a909e510f5e64aae",
    "pdfUrl": null,
@@ -169,7 +169,7 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 12,
+   "daysOverdue": 21,
    "bucket": "1-30 days",
    "notionUrl": "https://app.notion.com/405421efc766813aa493e84f2915edcd",
    "pdfUrl": null,
@@ -202,7 +202,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc76681a58e22edb82ba44070",
    "pdfUrl": null,
@@ -235,9 +235,35 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811fbfd2d24dec51ff21",
+   "pdfUrl": null,
+   "pdfSource": "live"
+  },
+  {
+   "notionPageId": "429421ef-c766-8196-87a4-d3537d051416",
+   "name": "Tripine Creative - Invoice 0195 - Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
+   "client": "Tripine Creative",
+   "project": "Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
+   "terms": "Net 10",
+   "items": [
+    {
+     "description": "Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
+     "detail": "Dec 1 – 14, 2026",
+     "qty": 1,
+     "unit": null,
+     "rate": 2375
+    }
+   ],
+   "threaded": true,
+   "amount": 2375,
+   "status": "Sent",
+   "invoiceDate": "2026-12-01",
+   "dueDate": "2026-12-11",
+   "daysOverdue": 0,
+   "bucket": "Not yet due",
+   "notionUrl": "https://app.notion.com/429421efc766819687a4d3537d051416",
    "pdfUrl": null,
    "pdfSource": "live"
   },
@@ -268,7 +294,7 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 12,
+   "daysOverdue": 21,
    "bucket": "1-30 days",
    "notionUrl": "https://app.notion.com/405421efc76681bc8a38c37d88466275",
    "pdfUrl": null,
@@ -301,7 +327,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 47,
+   "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811998b1e4b23a86c3c7",
    "pdfUrl": null,
@@ -570,12 +596,6 @@
      "name": "Dani Duffey",
      "role": "Marketing",
      "email": "dduffey@minnesotahockey.org",
-     "phone": "651-373-1436"
-    },
-    {
-     "name": "Jacob LeVasseur",
-     "role": "Marketing",
-     "email": "jacobl@minnesotahockey.org",
      "phone": "651-373-1436"
     }
    ],
@@ -890,6 +910,10 @@
   {
    "bucket": "1-30 days",
    "amount": 9750
+  },
+  {
+   "bucket": "Not yet due",
+   "amount": 2375
   }
  ],
  "arByClient": [
@@ -900,14 +924,18 @@
   {
    "client": "Minnesota Wild",
    "amount": 2500
+  },
+  {
+   "client": "Tripine Creative",
+   "amount": 2375
   }
  ],
  "summary": {
-  "arTotal": 27500,
-  "arSent": 27500,
+  "arTotal": 29875,
+  "arSent": 29875,
   "arDraft": 0,
   "arOverdue": 27500,
-  "arCount": 9,
+  "arCount": 10,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
