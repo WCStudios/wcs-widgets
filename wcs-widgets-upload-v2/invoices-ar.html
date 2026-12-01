@@ -5,12 +5,12 @@
  --text:#191918;--muted:#5f5f5c;--faint:#8f8f8b;--accent:#d4551f;--soft:#f2f2f0;
  --over:#c2410c;--overbg:rgba(194,65,12,.10);
  --paid:#15803d;--paidbg:rgba(21,128,61,.10);
- --draft:#7a7a76;--down:#c2410c}
+ --draft:#7a7a76;--down:#c2410c;--accentbg:rgba(212,85,31,.10)}
 @media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#1f1f1f;--line:#2e2e2e;--hair:#262626;
  --text:#f2f2f0;--muted:#a3a39e;--faint:#7c7c78;--accent:#f97b47;--soft:#262626;
  --over:#ff8a6b;--overbg:rgba(255,138,107,.13);
  --paid:#5ddd91;--paidbg:rgba(93,221,145,.13);
- --draft:#8b8b86;--down:#ff8a6b}}
+ --draft:#8b8b86;--down:#ff8a6b;--accentbg:rgba(249,123,71,.14)}}
 *{margin:0;box-sizing:border-box}html,body{width:100%;background:var(--bg)}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text);
  padding:clamp(15px,1.7vw,22px);-webkit-font-smoothing:antialiased}
@@ -26,6 +26,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;co
 .meta{display:flex;gap:24px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
 .meta .v{font-size:14px;font-weight:800;margin-top:3px;display:block;font-variant-numeric:tabular-nums}
 .meta .v.warn{color:var(--over)}
+/* Retainer / project split. A segmented switch on the meta line filters the
+   list and the figures above it; a small tag on each retainer row says which
+   is which when everything is shown. Same accent as the hero, so it reads as
+   "ours", not as a status. */
+.seg{margin-left:auto;align-self:center;display:inline-flex;gap:2px;padding:2px;border-radius:7px;
+ border:1px solid var(--line);background:var(--bg)}
+.seg button{font:inherit;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+ padding:4px 9px;border:0;border-radius:5px;background:transparent;color:var(--faint);cursor:pointer}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:var(--soft);color:var(--text)}
+.seg button i{font-style:normal;font-weight:700;color:var(--faint);margin-left:4px}
+.seg button.on i{color:var(--accent)}
+.tag{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:2px 6px;border-radius:4px;
+ font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;line-height:1.2;
+ color:var(--accent);background:var(--accentbg);vertical-align:1px;flex:0 0 auto}
+.tag::before{content:"\21BB";font-size:10px;line-height:1;font-weight:400}
+.r-cl{display:flex;align-items:center;min-width:0}
+.r-cl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.is-retainer::before{background:var(--accent);opacity:.45}
+.row.is-retainer.is-over::before{background:var(--over);opacity:1}
+.row.is-retainer.is-paid::before{background:var(--paid);opacity:1}
+.row.is-retainer.is-draft::before{background:repeating-linear-gradient(180deg,var(--accent) 0 4px,transparent 4px 8px);opacity:.6}
 
 /* invoice cards */
 .rows{margin-top:17px;display:flex;flex-direction:column;gap:6px}
@@ -95,7 +117,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;co
 @media (max-width:560px){
   .hd-top{flex-direction:column;align-items:flex-start;gap:12px}
   .fig{text-align:left}
-  .meta{width:100%;justify-content:space-between;gap:10px}
+  .meta{width:100%;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .seg{margin-left:0;flex:1 1 100%;margin-top:4px}
+  .seg button{flex:1}
+  .tag{font-size:0;padding:2px 4px;gap:0}      /* icon only — the name needs the room */
+  .tag::before{font-size:11px}
   .r-cl{font-size:12.5px}
   .amt{font-size:14px}
   .doc{display:none}   /* truncates to an ellipsis at this width - drop it */
@@ -148,6 +174,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;co
     <div><span class="lbl">Open</span><span class="v" id="nOpen">—</span></div>
     <div><span class="lbl">Overdue</span><span class="v warn" id="nOver">—</span></div>
     <div><span class="lbl">Next due</span><span class="v" id="nNext">—</span></div>
+    <div class="seg" id="seg" role="tablist" aria-label="Show">
+      <button data-v="all" role="tab">All</button>
+      <button data-v="retainer" role="tab">Retainers<i id="cRet"></i></button>
+      <button data-v="project" role="tab">Projects<i id="cProj"></i></button>
+    </div>
   </div>
 </div>
 
@@ -183,6 +214,21 @@ const fmtDate = s => {
 };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* Retainer or project. The live feed says (`kind`); the baked snapshot and
+   older rows are judged by their title, the same way the worker does it. */
+const kindOf = i => i.kind
+  || ((/\bX WCStudios$/i.test(i.project || "") || /\bretainer\b/i.test(i.name || "")) ? "retainer" : "project");
+const VIEW_KEY = "wcsArView.v1";
+let view = "all";
+try { view = localStorage.getItem(VIEW_KEY) || "all"; } catch(e){}
+if(!/^(all|retainer|project)$/.test(view)) view = "all";
+function setView(v){
+  view = v;
+  try { localStorage.setItem(VIEW_KEY, v); } catch(e){}
+  if(shown) render(shown);
+}
+document.querySelectorAll("#seg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
+
 function render(D){
   if(!D.__live) baked = D;   // keep the slow-moving half to merge onto
   shown = D;
@@ -193,7 +239,17 @@ function render(D){
      bottom ordered by date. Sorting here rather than in the worker means the
      baked snapshot and the live feed always agree. */
   const invNo = x => { const m = /invoice\s+#?(\d+)/i.exec(x.name || ""); return m ? +m[1] : null; };
-  const ar = (D.ar || []).slice().sort((a, b) => {
+  const all = (D.ar || []);
+  const openAll = all.filter(x => String(x.status || "") !== "Paid");
+  const nRet  = openAll.filter(x => kindOf(x) === "retainer").length;
+  const nProj = openAll.length - nRet;
+  document.getElementById("cRet").textContent  = nRet  ? nRet  : "";
+  document.getElementById("cProj").textContent = nProj ? nProj : "";
+  document.querySelectorAll("#seg button").forEach(b => {
+    b.classList.toggle("on", b.dataset.v === view);
+    b.setAttribute("aria-selected", b.dataset.v === view ? "true" : "false");
+  });
+  const ar = all.filter(x => view === "all" || kindOf(x) === view).slice().sort((a, b) => {
     const na = invNo(a), nb = invNo(b);
     if(na !== null && nb !== null) return nb - na;
     if(na !== null) return -1;
@@ -219,22 +275,38 @@ function render(D){
   const next    = open.filter(m => m.st.key !== "over")
                       .map(m => m.inv.dueDate).filter(Boolean).sort()[0];
 
-  total.textContent = usd(s.arTotal);
+  // The headline follows the switch: all open money, or just the slice shown.
+  const openSum = open.reduce((t, m) => t + (m.inv.amount || 0), 0);
+  total.textContent = usd(view === "all" ? s.arTotal : openSum);
+  document.querySelector(".fig .lbl").textContent =
+    view === "retainer" ? "Retainers outstanding" : view === "project" ? "Projects outstanding" : "Outstanding";
   sub.textContent   = "Money owed to WCStudios \u00b7 updated " + fmtDate(D.updated);
   nOpen.textContent = open.length;
   nOver.textContent = overSum ? usd(overSum) : "None";
   nOver.classList.toggle("warn", !!overSum);
   nNext.textContent = next ? fmtDate(next) : "\u2014";
 
-  document.getElementById("empty").style.display = ar.length ? "none" : "block";
+  const emptyEl = document.getElementById("empty");
+  emptyEl.textContent = view === "retainer" ? "No retainer invoices open."
+                      : view === "project"  ? "No project invoices open."
+                      : "Nothing outstanding \u2014 every invoice is settled.";
+  emptyEl.style.display = ar.length ? "none" : "block";
   rows.innerHTML = marked.map((m, x) => {
     const i = m.inv;
     const badge = i.pdfUrl ? ' \u00b7 <span class="doc">\u25A4 PDF</span>'
                 : (i.notionUrl ? ' \u00b7 <span class="doc none">\u2197 Notion</span>' : '');
-    return '<div class="row is-' + m.st.key + '" data-i="' + x + '" title="'
+    const ret = kindOf(i) === "retainer";
+    /* Retainer rows read "Invoice 0195 \u00b7 Dec 1 \u2013 14, 2026"; the "X WCStudios"
+       title adds nothing next to the client name, the period is what matters. */
+    const num = (/invoice\s+#?(\d+)/i.exec(i.name || "") || [])[1];
+    const label = ret
+      ? ((num ? "Invoice " + num : esc(i.name || "")) + (i.period ? " \u00b7 " + esc(i.period) : ""))
+      : esc(String(i.name || "").replace(i.client + " - ", ""));
+    return '<div class="row is-' + m.st.key + (ret ? " is-retainer" : "") + '" data-i="' + x + '" title="'
       + (i.pdfUrl ? "Open the invoice PDF" : "Open the Notion record") + '">'
-      + '<div class="r-id"><div class="r-cl">' + esc(i.client) + '</div>'
-      +   '<div class="r-sub">' + esc(String(i.name || "").replace(i.client + " - ", ""))
+      + '<div class="r-id"><div class="r-cl"><span class="nm">' + esc(i.client) + '</span>'
+      +   (ret && view !== "retainer" ? '<span class="tag">Retainer</span>' : '') + '</div>'
+      +   '<div class="r-sub">' + label
       +     ' \u00b7 due ' + fmtDate(i.dueDate) + badge + '</div></div>'
       + '<div class="r-end"><div class="amt">' + usd(i.amount) + '</div>'
       +   '<span class="chip ' + m.st.cls + '">' + m.st.label + '</span></div>'
