@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T23:08:55.101Z",
+ "updated": "2026-12-01T23:45:44.957Z",
  "source": "worker",
  "nextNumber": "196",
  "ar": [
@@ -225,7 +225,7 @@
    ],
    "threaded": true,
    "amount": 2375,
-   "status": "Draft",
+   "status": "Sent",
    "invoiceDate": "2026-12-01",
    "dueDate": "2026-12-11",
    "daysOverdue": 0,
@@ -895,11 +895,11 @@
  ],
  "summary": {
   "arTotal": 27375,
-  "arSent": 25000,
-  "arDraft": 2375,
+  "arSent": 27375,
+  "arDraft": 0,
   "arOverdue": 25000,
   "arCount": 9,
-  "arDraftCount": 1,
+  "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
   "monthlyNet": 6285.03
