@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-01T22:19:33.175Z",
+ "updated": "2026-12-01T22:33:01.347Z",
  "source": "worker",
- "nextNumber": "196",
+ "nextNumber": "195",
  "ar": [
   {
    "notionPageId": "416421ef-c766-81f3-aa9e-e8d276d9e656",
@@ -205,32 +205,6 @@
    "daysOverdue": 56,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811fbfd2d24dec51ff21",
-   "pdfUrl": null,
-   "pdfSource": "live"
-  },
-  {
-   "notionPageId": "429421ef-c766-8196-87a4-d3537d051416",
-   "name": "Tripine Creative - Invoice 0195 - Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
-   "client": "Tripine Creative",
-   "project": "Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
-   "terms": "Net 10",
-   "items": [
-    {
-     "description": "Monthly Retainer - Production needs for Walser Automotive and Tradition Companies",
-     "detail": "Dec 1 – 14, 2026",
-     "qty": 1,
-     "unit": null,
-     "rate": 2375
-    }
-   ],
-   "threaded": true,
-   "amount": 2375,
-   "status": "Sent",
-   "invoiceDate": "2026-12-01",
-   "dueDate": "2026-12-11",
-   "daysOverdue": 0,
-   "bucket": "Not yet due",
-   "notionUrl": "https://app.notion.com/429421efc766819687a4d3537d051416",
    "pdfUrl": null,
    "pdfSource": "live"
   },
@@ -877,28 +851,20 @@
   {
    "bucket": "1-30 days",
    "amount": 7250
-  },
-  {
-   "bucket": "Not yet due",
-   "amount": 2375
   }
  ],
  "arByClient": [
   {
    "client": "Pulltab Sports",
    "amount": 25000
-  },
-  {
-   "client": "Tripine Creative",
-   "amount": 2375
   }
  ],
  "summary": {
-  "arTotal": 27375,
-  "arSent": 27375,
+  "arTotal": 25000,
+  "arSent": 25000,
   "arDraft": 0,
   "arOverdue": 25000,
-  "arCount": 9,
+  "arCount": 8,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
