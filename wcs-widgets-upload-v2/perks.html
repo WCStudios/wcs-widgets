@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Card Perks</title>
+<style>
+:root{--bg:#fff;--panel:#fafaf9;--line:#e9e9e7;--hair:#f2f2f0;
+ --text:#191918;--muted:#5f5f5c;--faint:#8f8f8b;--accent:#d4551f;--accentbg:rgba(212,85,31,.10);--soft:#f2f2f0;
+ --over:#c2410c;--overbg:rgba(194,65,12,.10);--paid:#15803d;--paidbg:rgba(21,128,61,.10);--bar:#ececea}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#1f1f1f;--line:#2e2e2e;--hair:#262626;
+ --text:#f2f2f0;--muted:#a3a39e;--faint:#7c7c78;--accent:#f97b47;--accentbg:rgba(249,123,71,.14);--soft:#262626;
+ --over:#ff8a6b;--overbg:rgba(255,138,107,.13);--paid:#5ddd91;--paidbg:rgba(93,221,145,.13);--bar:#2a2a2a}}
+*{margin:0;box-sizing:border-box}html,body{width:100%;background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text);padding:clamp(15px,1.7vw,22px);-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.ttl{font-size:clamp(18px,2.1vw,23px);font-weight:800;letter-spacing:-.55px;line-height:1.1}
+.sub{font-size:11px;color:var(--faint);margin-top:4px}
+.lbl{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.fig{text-align:right;flex:0 0 auto}.fig .lbl{margin-bottom:5px}
+.hero{font-size:clamp(27px,3.4vw,37px);font-weight:800;letter-spacing:-1.7px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.meta{display:flex;gap:24px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);align-items:flex-start}
+.meta .v{font-size:14px;font-weight:800;margin-top:3px;display:block;font-variant-numeric:tabular-nums}
+.meta .v.warn{color:var(--over)}
+.add{margin-left:auto;align-self:center;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 11px;border-radius:7px;
+ border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.add:hover{color:var(--accent);border-color:var(--accent)}
+
+/* cards */
+.cards{margin-top:17px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:12px;padding:12px 13px 11px 14px;border-bottom:1px solid var(--hair);position:relative}
+.ch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.75}
+.ch.unverified::before{background:repeating-linear-gradient(180deg,var(--accent) 0 4px,transparent 4px 8px);opacity:.6}
+.cname{font-size:13.5px;font-weight:800;letter-spacing:-.15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cname .iss{font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);background:var(--accentbg);padding:2px 6px;border-radius:4px}
+.cname .nick{font-weight:600;color:var(--muted)}
+.csub{font-size:10.5px;color:var(--faint);margin-top:2px}
+.csub .link{color:var(--paid)}
+.cend{margin-left:auto;text-align:right;flex:0 0 auto}
+.cleft{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.ctot{font-size:10px;color:var(--faint);margin-top:1px}
+.gear{flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--faint);cursor:pointer;opacity:0;transition:opacity .12s;font-size:12px;line-height:1}
+.card:hover .gear{opacity:1}.gear:hover{color:var(--text);border-color:var(--line)}
+
+/* credit rows */
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:12px;align-items:center;padding:9px 13px 9px 14px;border-bottom:1px solid var(--hair);position:relative}
+.cr:last-child{border-bottom:0}
+.cr.done{opacity:.55}
+.cr .n{font-size:12.5px;font-weight:700;letter-spacing:-.1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cr .n .en{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--faint);margin-left:6px;vertical-align:1px;opacity:.5}
+.cr .p{font-size:10.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr .p b{font-weight:700;color:var(--muted)}
+.cr.soon .p b{color:var(--over)}
+.cr.done .p b{color:var(--paid)}
+.bar{height:5px;border-radius:3px;background:var(--bar);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s}
+.cr.done .bar i{background:var(--paid)}
+.cr.soon .bar i{background:var(--over)}
+.amt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:96px}
+.amt .a{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.amt .a small{font-weight:600;color:var(--faint);font-size:10.5px}
+.acts{display:flex;gap:4px;opacity:0;transition:opacity .12s}
+.cr:hover .acts,.cr.editing .acts{opacity:1}
+.b{height:20px;padding:0 7px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;cursor:pointer}
+.b:hover{color:var(--accent);border-color:var(--accent)}
+.b.ok:hover{color:var(--paid);border-color:var(--paid)}
+.src{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.src.bank{color:var(--paid)}
+.inp{width:70px;height:22px;border:1px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:12px;padding:0 6px;text-align:right}
+.empty{font-size:12px;color:var(--muted);padding:22px 2px;line-height:1.5}
+.empty a{color:var(--accent)}
+.flash{font-size:11px;color:var(--faint)}
+
+/* sheet (add card / card settings) */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.ov.on{display:flex}
+.sheet{width:min(440px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet h3{font-size:14px;font-weight:800;margin-bottom:12px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+.f label{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.f input,.f select{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;padding:0 10px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--accent)}
+.f .hint{font-size:10.5px;color:var(--faint);line-height:1.4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sb{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.sb button{height:32px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:12px;cursor:pointer}
+.sb .pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.sb .danger:hover{color:var(--over);border-color:var(--over)}
+
+@media (max-width:620px){
+  .hd-top{flex-direction:column;align-items:flex-start;gap:12px}.fig{text-align:left}
+  .meta{flex-wrap:wrap;gap:12px 18px}.add{margin-left:0;flex:1 1 100%}
+  .cr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .cr .barwrap{grid-column:1 / -1}
+  .acts{opacity:1}.gear{opacity:1}
+}
+@media (pointer:coarse){.acts,.gear{opacity:1}.b{height:30px;padding:0 11px}}
+:root{color-scheme:light dark}
+*{scrollbar-width:thin;scrollbar-color:#c9c9c7 transparent}
+@media (prefers-color-scheme:dark){*{scrollbar-color:#3b3b3b transparent}}
+</style></head><body>
+
+<div class="hd">
+  <div class="hd-top">
+    <div><div class="ttl">Card Perks</div><div class="sub" id="sub">loading…</div></div>
+    <div class="fig"><div class="lbl">Left to claim</div><div class="hero" id="total">—</div></div>
+  </div>
+  <div class="meta">
+    <div><span class="lbl">Resets in 30 days</span><span class="v warn" id="nExp">—</span></div>
+    <div><span class="lbl">Claimed this period</span><span class="v" id="nUsed">—</span></div>
+    <div><span class="lbl">Cards</span><span class="v" id="nCards">—</span></div>
+    <button class="add" id="addBtn">+ Add card</button>
+  </div>
+</div>
+
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty" style="display:none"></div>
+
+<div class="ov" id="ov">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const API = "https://wcs-sign.bennett-2b4.workers.dev/api/perks";
+const KEY = (location.hash.match(/k=([A-Za-z0-9_-]+)/) || [])[1] || "";
+const usd = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits: (n % 1) ? 2 : 0, maximumFractionDigits:2});
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = s => { const d = new Date(String(s).slice(0,10)+"T12:00:00"); return isNaN(d) ? "—" : d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
+let D = null, editing = null;
+
+async function call(path, method, body){
+  const r = await fetch(API + path, { method: method || "GET", headers: { "Authorization": "Bearer " + KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok || !j.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function flash(t){ const el = document.getElementById("sub"); const was = el.dataset.base || el.textContent; el.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => el.textContent = el.dataset.base || was, 2600); }
+
+function render(v){
+  D = v;
+  const T = v.totals;
+  document.getElementById("total").textContent = usd(T.left);
+  const sub = document.getElementById("sub");
+  sub.dataset.base = (v.plaid ? "Linked cards update from the bank" : "Mark credits used as you go") + (v.synced ? " · synced " + fmtDate(v.synced) : "");
+  sub.textContent = sub.dataset.base;
+  document.getElementById("nExp").textContent = T.expiring30 ? usd(T.expiring30) : "None";
+  document.getElementById("nExp").classList.toggle("warn", !!T.expiring30);
+  document.getElementById("nUsed").textContent = usd(T.claimed) + " / " + usd(T.total);
+  document.getElementById("nCards").textContent = T.cards;
+
+  const empty = document.getElementById("empty");
+  empty.style.display = v.cards.length ? "none" : "block";
+  empty.innerHTML = v.plaid
+    ? "No cards yet. Credit cards on a bank you link at <a href=\"https://wcs-sign.bennett-2b4.workers.dev/bank\" target=\"_blank\" rel=\"noopener\">/bank</a> show up here by themselves, or add one above."
+    : "No cards yet. Add one above — when the bank connection is live, cards and charges come in on their own.";
+
+  document.getElementById("cards").innerHTML = v.cards.map(c => {
+    const credits = c.credits.map(x => {
+      const pct = x.amount ? Math.min(100, Math.round(100 * x.used / x.amount)) : 0;
+      const soon = !x.done && x.cadence !== "once" && x.period.daysLeft <= 10;
+      const isEdit = editing === x.id;
+      const when = x.cadence === "once" ? "one-time" : "resets " + fmtDate(x.period.end) + " · " + x.period.daysLeft + "d";
+      return '<div class="cr' + (x.done ? " done" : "") + (soon ? " soon" : "") + (isEdit ? " editing" : "") + '" data-c="' + x.id + '" title="' + esc(x.note || x.merchants.split("|").slice(0,4).join(", ")) + '">'
+        + '<div><div class="n">' + esc(x.name) + (x.enroll ? '<span class="en" title="Enrollment required"></span>' : '') + '</div>'
+        +   '<div class="p">' + esc(x.period.label) + ' · <b>' + (x.done ? "claimed" : when) + '</b></div></div>'
+        + '<div class="barwrap"><div class="bar"><i style="width:' + pct + '%"></i></div></div>'
+        + '<div class="amt">'
+        +   (isEdit
+              ? '<div><input class="inp" id="inp-' + x.id + '" type="number" step="0.01" min="0" max="' + x.amount + '" value="' + x.used + '" aria-label="Amount used"> <span class="src">of ' + usd(x.amount) + '</span></div>'
+                + '<div class="acts"><button class="b ok" data-save="' + x.id + '">Save</button><button class="b" data-cancel="' + x.id + '">Cancel</button></div>'
+              : '<div class="a">' + (x.done ? usd(x.amount) + ' <small>claimed</small>' : usd(x.left) + ' <small>of ' + usd(x.amount) + '</small>') + '</div>'
+                + '<div class="acts">'
+                +   (x.done ? '' : '<button class="b ok" data-all="' + x.id + '" title="Mark the whole credit used">Used</button><button class="b" data-part="' + x.id + '" title="Enter the amount used so far">Part</button>')
+                +   (x.used > 0 ? '<button class="b" data-reset="' + x.id + '" title="Clear what was marked by hand">Undo</button>' : '')
+                +   (x.source === "plaid" ? '<span class="src bank" title="Matched from a charge on the card">bank</span>' : '')
+                + '</div>')
+        + '</div></div>';
+    }).join("");
+    return '<div class="card" data-card="' + c.id + '">'
+      + '<div class="ch' + (c.verified ? "" : " unverified") + '">'
+      +   '<div><div class="cname"><span class="iss">' + esc(c.issuer) + '</span>' + esc(c.name) + (c.nickname ? '<span class="nick">' + esc(c.nickname) + '</span>' : '') + '</div>'
+      +   '<div class="csub">' + (c.last4 ? "··" + esc(c.last4) + " · " : "") + (c.fee ? usd(c.fee) + " fee · " : "")
+      +     (c.linked ? '<span class="link">linked to the bank</span>' : "tracked by hand")
+      +     (c.verified ? "" : " · credits from memory, check them") + '</div></div>'
+      +   '<div class="cend"><div class="cleft">' + usd(c.left) + '</div><div class="ctot">left of ' + usd(c.total) + '</div></div>'
+      +   '<button class="gear" data-gear="' + c.id + '" title="Card settings">&#9881;</button>'
+      + '</div>' + (credits || '<div class="empty" style="padding:12px 14px">No credits on this card yet — add one from the card settings.</div>') + '</div>';
+  }).join("");
+  wire();
+}
+
+function wire(){
+  const root = document.getElementById("cards");
+  const on = (sel, fn) => root.querySelectorAll(sel).forEach(el => el.addEventListener("click", e => { e.stopPropagation(); fn(el); }));
+  on("[data-all]", el => use(el.dataset.all, "all"));
+  on("[data-part]", el => { editing = el.dataset.part; render(D); const i = document.getElementById("inp-" + editing); if(i){ i.focus(); i.select(); } });
+  on("[data-cancel]", () => { editing = null; render(D); });
+  on("[data-save]", el => { const i = document.getElementById("inp-" + el.dataset.save); use(el.dataset.save, Number(i.value || 0)); });
+  on("[data-reset]", el => use(el.dataset.reset, null, true));
+  on("[data-gear]", el => cardSheet(el.dataset.gear));
+  root.querySelectorAll(".inp").forEach(i => i.addEventListener("keydown", e => { if(e.key === "Enter"){ use(editing, Number(i.value || 0)); } if(e.key === "Escape"){ editing = null; render(D); } }));
+}
+
+async function use(id, used, reset){
+  try {
+    editing = null;
+    const j = await call("/use", "POST", reset ? { credit_id: id, reset: true } : { credit_id: id, used });
+    render(j); flash(reset ? "Cleared" : (used === "all" ? "Marked used" : "Saved"));
+  } catch(e){ flash("Couldn't save: " + e.message); }
+}
+
+/* ── Sheets ─────────────────────────────────────────────────── */
+const ov = document.getElementById("ov"), sheet = document.getElementById("sheet");
+function open_(html){ sheet.innerHTML = html; ov.classList.add("on"); const f = sheet.querySelector("input,select"); if(f) f.focus(); }
+function close_(){ ov.classList.remove("on"); sheet.innerHTML = ""; }
+ov.addEventListener("click", e => { if(e.target === ov) close_(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && ov.classList.contains("on")) close_(); });
+
+document.getElementById("addBtn").addEventListener("click", () => {
+  if(!D) return;
+  const opts = D.catalog.map(c => '<option value="' + c.key + '">' + esc(c.issuer + " · " + c.name) + (c.credits ? " (" + c.credits + " credits)" : "") + '</option>').join("");
+  open_('<h3>Add a card</h3>'
+    + '<div class="f"><label>Card</label><select id="aProduct">' + opts + '</select><div class="hint">Its known credits are copied onto the card; you can change any of them after.</div></div>'
+    + '<div class="row2"><div class="f"><label>Nickname</label><input id="aNick" placeholder="Business, Personal…"></div>'
+    + '<div class="f"><label>Last four</label><input id="aLast" inputmode="numeric" maxlength="4" placeholder="1234"></div></div>'
+    + '<div class="f"><label>Card anniversary (MM-DD)</label><input id="aAnniv" placeholder="e.g. 03-15" maxlength="5"><div class="hint">Only for credits that reset on your cardmember year (Sapphire Reserve travel credit, Venture X travel credit). The month you first got the card.</div></div>'
+    + '<div class="sb"><button id="aCancel">Cancel</button><button class="pri" id="aSave">Add card</button></div>');
+  sheet.querySelector("#aCancel").onclick = close_;
+  sheet.querySelector("#aSave").onclick = async () => {
+    try {
+      const j = await call("/card", "POST", { product: sheet.querySelector("#aProduct").value, nickname: sheet.querySelector("#aNick").value, last4: sheet.querySelector("#aLast").value, anniversary: sheet.querySelector("#aAnniv").value.trim() || null });
+      close_(); render(j); flash("Card added");
+    } catch(e){ flash("Couldn't add: " + e.message); }
+  };
+});
+
+function cardSheet(id){
+  const c = D.cards.find(x => x.id === id); if(!c) return;
+  open_('<h3>' + esc(c.issuer + " " + c.name) + '</h3>'
+    + '<div class="row2"><div class="f"><label>Nickname</label><input id="cNick" value="' + esc(c.nickname || "") + '"></div>'
+    + '<div class="f"><label>Last four</label><input id="cLast" inputmode="numeric" maxlength="4" value="' + esc(c.last4 || "") + '"></div></div>'
+    + '<div class="row2"><div class="f"><label>Anniversary (MM-DD)</label><input id="cAnniv" maxlength="5" value="' + esc(c.anniversary || "") + '"></div>'
+    + '<div class="f"><label>Annual fee</label><input id="cFee" type="number" step="1" value="' + esc(c.fee || 0) + '"></div></div>'
+    + '<div class="f"><label>Add a credit</label><div class="row2"><input id="nName" placeholder="Name"><input id="nAmt" type="number" step="0.01" placeholder="Amount"></div>'
+    + '<div class="row2" style="margin-top:6px"><select id="nCad"><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="semiannual">Jan–Jun / Jul–Dec</option><option value="annual" selected>Calendar year</option><option value="anniversary">Cardmember year</option><option value="once">One-time</option></select>'
+    + '<input id="nMerch" placeholder="Merchants to match, e.g. uber|lyft"></div></div>'
+    + '<div class="f"><label>Credits on this card</label>' + c.credits.map(x => '<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + '</span><input class="inp" data-amt="' + x.id + '" type="number" step="0.01" value="' + x.amount + '" title="Amount per period"><button class="b" data-rm="' + x.id + '" title="Remove this credit">✕</button></div>').join("") + '</div>'
+    + '<div class="sb"><button class="danger" id="cRemove">Remove card</button><span style="flex:1"></span><button id="cCancel">Cancel</button><button class="pri" id="cSave">Save</button></div>');
+  sheet.querySelector("#cCancel").onclick = close_;
+  // Two clicks to remove: embeds can't show confirm() dialogs. History stays in the database.
+  sheet.querySelector("#cRemove").onclick = async function(){
+    if(!this.dataset.armed){ this.dataset.armed = "1"; this.textContent = "Really remove?"; return; }
+    try { const j = await call("/card/" + id, "DELETE"); close_(); render(j); flash("Card removed"); } catch(e){ flash(e.message); }
+  };
+  sheet.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => { try { const j = await call("/credit/" + b.dataset.rm, "DELETE"); render(j); cardSheet(id); } catch(e){ flash(e.message); } });
+  sheet.querySelector("#cSave").onclick = async () => {
+    try {
+      await call("/card/" + id, "PUT", { nickname: sheet.querySelector("#cNick").value, last4: sheet.querySelector("#cLast").value, anniversary: sheet.querySelector("#cAnniv").value.trim(), fee: Number(sheet.querySelector("#cFee").value || 0) });
+      for(const i of sheet.querySelectorAll("[data-amt]")){ const x = c.credits.find(y => y.id === i.dataset.amt); if(x && Number(i.value) > 0 && Number(i.value) !== x.amount) await call("/credit/" + x.id, "PUT", { amount: Number(i.value) }); }
+      const nn = sheet.querySelector("#nName").value.trim(), na = Number(sheet.querySelector("#nAmt").value || 0);
+      let j;
+      if(nn && na > 0) j = await call("/credit", "POST", { card_id: id, name: nn, amount: na, cadence: sheet.querySelector("#nCad").value, merchants: sheet.querySelector("#nMerch").value });
+      else j = await call("", "GET");
+      close_(); render(j); flash("Saved");
+    } catch(e){ flash("Couldn't save: " + e.message); }
+  };
+}
+
+/* ── Load + poll ───────────────────────────────────────────── */
+async function load(){
+  if(!KEY){ document.getElementById("sub").textContent = "Add #k=<perks key> to this embed's address"; return; }
+  try { render(await call("", "GET")); }
+  catch(e){ document.getElementById("sub").textContent = "Couldn't reach the perks service: " + e.message; }
+}
+load();
+setInterval(() => { if(!document.hidden && !editing && !ov.classList.contains("on")) load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) load(); });
+</script></body></html>
