@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T20:09:17.227Z",
+ "updated": "2026-12-02T00:27:40.728Z",
  "source": "worker",
  "tasks": {
   "open": 28,
@@ -14,6 +14,14 @@
  "pings": [
   {
    "kind": "review",
+   "who": "RBC Wealth",
+   "what": "is reviewing",
+   "task": "RBC - 2026 The Great Northern Advisor Shoot",
+   "id": "3a6421efc766815baf3dd4bb20a726ac",
+   "ago": "today"
+  },
+  {
+   "kind": "review",
    "who": "Cascade CBX Sport",
    "what": "is reviewing",
    "task": "Cascade CBX - 2026 Andrew Fisher Spot",
@@ -26,14 +34,6 @@
    "what": "is reviewing",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "today"
-  },
-  {
-   "kind": "review",
-   "who": "RBC Wealth",
-   "what": "is reviewing",
-   "task": "RBC - 2026 The Great Northern Advisor Shoot",
-   "id": "3a6421efc766815baf3dd4bb20a726ac",
    "ago": "today"
   }
  ],
