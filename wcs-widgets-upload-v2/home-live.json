@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T00:32:40.654Z",
+ "updated": "2026-12-02T00:37:41.934Z",
  "source": "worker",
  "tasks": {
   "open": 28,
@@ -13,9 +13,9 @@
  },
  "pings": [
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Pulltab Sports",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
    "ago": "today"
