@@ -23,8 +23,11 @@ button{font:inherit}
  border:1px dashed var(--line);border-radius:4px;padding:3px 6px;align-self:center}
 
 /* bank cards */
-.banks{display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;align-content:start;gap:8px;overflow-y:auto;flex:1;min-height:0;padding-right:2px}
-@media (min-width:620px){.banks{grid-template-columns:1fr 1fr}}
+.banks{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
+.sec{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;margin:2px 0 7px}
+.sec + .grid{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;align-content:start;gap:8px}
+@media (max-width:330px){.grid{grid-template-columns:1fr}}
 .bank{text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 13px 12px 14px;
  position:relative;overflow:hidden;cursor:pointer;color:inherit;display:block}
 .bank:hover{border-color:var(--faint)}
@@ -46,16 +49,18 @@ button{font:inherit}
 .kinds{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .kinds span{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:var(--muted);background:var(--soft);padding:2px 6px;border-radius:4px}
 
-/* overlay: one bank, its accounts, its activity */
-.ov{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;padding:clamp(13px,1.6vw,20px)}
+/* overlay: one bank, its accounts, its activity — floats over the widget */
+.ov{position:absolute;inset:0;z-index:5;display:none;align-items:stretch;justify-content:center;padding:10px;background:rgba(0,0,0,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ov.on{display:flex}
-.oh{display:flex;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sheet{width:100%;max-width:620px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.oh{display:flex;align-items:flex-start;gap:12px;padding:13px 15px 11px 13px;border-bottom:1px solid var(--line)}
 .oh .inst{margin-bottom:6px}
 .oh .bal{margin-top:0;font-size:clamp(22px,2.4vw,27px)}
 .oh .sub{margin-top:4px}
-.x{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;flex:0 0 auto}
+.x{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px;flex:0 0 auto;margin-top:1px}
 .x:hover{color:var(--text);border-color:var(--faint)}
-.ob{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.ob{flex:1;min-height:0;overflow-y:auto;padding:0 15px 14px}
 .sec{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;margin:13px 0 6px}
 .acct{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--hair)}
 .acct .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -87,8 +92,10 @@ button{font:inherit}
 </div>
 
 <div class="ov" id="ov">
-  <div class="oh" id="oh"></div>
-  <div class="ob" id="ob"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="oh" id="oh"></div>
+    <div class="ob" id="ob"></div>
+  </div>
 </div>
 
 <script>
@@ -125,7 +132,15 @@ function paint(){
     + (!D.live ? '<span class="flag" title="Placeholder figures, not connected to any bank">Sample data</span>'
        : D.stale ? '<span class="flag" title="Open wcs-sign…/bank and log in again" style="color:var(--over);border-color:var(--over)">A bank needs a login</span>' : '');
 
-  document.getElementById("banks").innerHTML = (D.groups || []).map(g => {
+  // Cash banks two across, then cards two across.
+  const groups = D.groups || [];
+  const cashG = groups.filter(g => g.kind !== "credit"), cardG = groups.filter(g => g.kind === "credit");
+  const section = (label, list) => list.length ? '<div class="sec">' + label + '</div><div class="grid">' + list.map(card).join("") + '</div>' : '';
+  document.getElementById("banks").innerHTML = (section("Cash", cashG) + section("Cards", cardG)) || '<div class="empty">No accounts to show yet.</div>';
+  document.querySelectorAll(".bank").forEach(b => b.addEventListener("click", () => openBank(b.dataset.inst)));
+  if(openInst) fillOverlay(false);
+}
+function card(g){
     const n = g.accounts.length;
     const creditOnly = g.kind === "credit";
     const head = '<div class="inst">' + esc(g.inst) + '<span class="n">' + n + (n === 1 ? ' account' : ' accounts') + '</span>'
@@ -144,9 +159,24 @@ function paint(){
     }
     const kinds = n > 1 ? '<div class="kinds">' + g.accounts.slice(0,4).map(a => '<span>' + esc(shortKind(a)) + '</span>').join('') + (n > 4 ? '<span>+' + (n-4) + '</span>' : '') + '</div>' : '';
     return '<button class="bank' + (creditOnly ? ' credit' : '') + (g.stale ? ' stale' : '') + '" data-inst="' + esc(g.inst) + '" title="Accounts and recent activity">' + head + body + kinds + '</button>';
-  }).join("") || '<div class="empty">No accounts to show yet.</div>';
-  document.querySelectorAll(".bank").forEach(b => b.addEventListener("click", () => openBank(b.dataset.inst)));
-  if(openInst) fillOverlay(false);
+}
+
+/* A feed that only lists accounts (the previous service version) is grouped here
+   the same way the service does it, so the widget never falls back to samples
+   while live figures exist. */
+function groupAccounts(accounts){
+  const by = new Map();
+  for(const a of accounts){
+    const g = by.get(a.inst) || { inst:a.inst, cash:0, invest:0, pending:0, owed:0, limit:0, stale:false, accounts:[] };
+    if(a.type === "credit"){ g.owed += a.owed || 0; g.limit += a.limit || 0; }
+    else if(a.type === "invest"){ g.invest += a.balance || 0; }
+    else { g.cash += a.balance || 0; g.pending += a.pending || 0; }
+    g.accounts.push(a); by.set(a.inst, g);
+  }
+  const r2 = n => Math.round(n*100)/100;
+  const groups = [...by.values()].map(g => ({...g, cash:r2(g.cash), invest:r2(g.invest), pending:r2(g.pending), owed:r2(g.owed), total:r2(g.cash+g.invest), kind: g.owed && !g.cash && !g.invest ? "credit" : "cash"}));
+  const sum = k => r2(groups.reduce((t,g) => t + (g[k]||0), 0));
+  return { groups, totals: { cash:sum("cash"), invest:sum("invest"), pending:sum("pending"), owed:sum("owed") } };
 }
 function shortKind(a){
   const k = String(a.kind || "").replace(/\.{3}\d{4}$/, "").replace(/\bchecking\b/i, "Checking").trim();
@@ -163,11 +193,12 @@ function fillOverlay(fetchTx){
   const g = (D.groups || []).find(x => x.inst === openInst); if(!g){ closeBank(); return; }
   const creditOnly = g.kind === "credit";
   document.getElementById("oh").innerHTML =
-    '<div><div class="inst">' + esc(g.inst) + '<span class="n">' + g.accounts.length + (g.accounts.length === 1 ? ' account' : ' accounts') + '</span></div>'
+    '<button class="x" id="ovx" title="Close">✕</button>'
+    + '<div style="min-width:0"><div class="inst">' + esc(g.inst) + '<span class="n">' + g.accounts.length + (g.accounts.length === 1 ? ' account' : ' accounts') + '</span></div>'
     + '<div class="bal' + (creditOnly ? ' owed' : '') + '">' + usd(creditOnly ? g.owed : g.total) + '</div>'
-    + '<div class="sub">' + (creditOnly ? 'owed across cards' : [g.cash ? usd0(g.cash) + ' cash' : '', g.invest ? usd0(g.invest) + ' invested' : '', g.pending ? usd0(g.pending) + ' pending' : '', g.owed ? usd0(g.owed) + ' on cards' : ''].filter(Boolean).join(' · ')) + '</div></div>'
-    + '<button class="x" id="ovx" title="Back">✕</button>';
+    + '<div class="sub">' + (creditOnly ? 'owed across cards' : [g.cash ? usd0(g.cash) + ' cash' : '', g.invest ? usd0(g.invest) + ' invested' : '', g.pending ? usd0(g.pending) + ' pending' : '', g.owed ? usd0(g.owed) + ' on cards' : ''].filter(Boolean).join(' · ')) + '</div></div>';
   document.getElementById("ovx").onclick = closeBank;
+  document.getElementById("ov").onclick = e => { if(e.target.id === "ov") closeBank(); };
 
   const accts = g.accounts.map(a => {
     const credit = a.type === "credit";
@@ -217,7 +248,11 @@ function applyLive(){
   fetch(API, { headers: { Authorization: "Bearer " + KEYB }, cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(j => {
-      if(!j || !j.ok || !j.live || !(j.groups || []).length) return;
+      if(!j || !j.ok || !j.live) return;
+      if(!(j.groups || []).length){
+        if(!(j.accounts || []).length) return;
+        Object.assign(j, groupAccounts(j.accounts));
+      }
       const sig = j.updated + "|" + j.stale + "|" + JSON.stringify(j.groups);
       if(sig === liveAt) return;
       liveAt = sig; D = j; txCache = {}; paint();
