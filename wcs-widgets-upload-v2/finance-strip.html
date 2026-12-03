@@ -1,118 +1,97 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>WCS Finance Strip</title>
 <style>
-:root{--bg:#fff;--line:#ececec;--text:#111;--muted:#8a8a8a;--accent:#e8622c;--soft:#f2f2f2;
- --up:#0ca30c;--down:#d03b3b;--warn:#fab219}
-@media (prefers-color-scheme:dark){:root{--bg:#171717;--line:#2a2a2a;--text:#f4f4f4;--muted:#8a8a8a;--soft:#262626}}
+:root{--bg:#fff;--card:#fafaf9;--line:#e9e9e7;--hair:#f0f0ee;--text:#191918;--muted:#6b6b67;--faint:#9a9a95;--accent:#e8622c;--accentbg:rgba(232,98,44,.12);--soft:#f2f2f0;
+ --up:#17a34a;--upbg:rgba(23,163,74,.12);--down:#d63b3b;--downbg:rgba(214,59,59,.12);--warn:#e0a21b;--warnbg:rgba(224,162,27,.14);--track:#ebebe8;
+ --c1:#e8622c;--c2:#f2a06b;--c3:#8a8a86;--c4:#c9c9c4}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--card:#1e1e1e;--line:#2b2b2b;--hair:#262626;--text:#f2f2f0;--muted:#a3a39e;--faint:#77776f;--accent:#f27a45;--accentbg:rgba(242,122,69,.16);--soft:#262626;
+ --up:#3ecf6a;--upbg:rgba(62,207,106,.14);--down:#ff6b6b;--downbg:rgba(255,107,107,.14);--warn:#f2b63a;--warnbg:rgba(242,182,58,.16);--track:#2c2c2c;
+ --c1:#f27a45;--c2:#f6b48c;--c3:#7c7c76;--c4:#3a3a38}}
 *{margin:0;box-sizing:border-box}html,body{height:100%;width:100%;background:var(--bg)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text)}
-.strip{display:flex;height:100%;width:100%;overflow-x:auto}
-.panel{flex:1 1 0;min-width:190px;padding:clamp(14px,1.6vw,22px);border-right:1px solid var(--line);
- display:flex;flex-direction:column;justify-content:center;position:relative}
-.panel:last-child{border-right:none}
-.panel.click{cursor:pointer}
-.k{font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-.big{font-size:clamp(26px,3.2vw,44px);font-weight:800;letter-spacing:-1.5px;line-height:1;margin-top:10px}
-.sub{font-size:11px;color:var(--muted);margin-top:6px}
-.delta{font-size:12px;font-weight:700;margin-top:6px;display:flex;align-items:center;gap:5px}
-.delta.up{color:var(--up)}.delta.down{color:var(--down)}.delta.flat{color:var(--muted)}
-.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
-.row{display:flex;gap:20px;margin-top:14px}
-.n{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.nl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
-.hint{position:absolute;top:12px;right:14px;font-size:9px;color:var(--muted)}
-.empty{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:24ch}
-.pill{display:inline-block;font-size:9px;letter-spacing:.4px;text-transform:uppercase;
- padding:2px 7px;border-radius:10px;background:var(--soft);color:var(--muted);margin-top:9px}
-
-/* Mobile: the four-across strip becomes a 2x2 stack. */
-@media (max-width:640px){
- .strip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
-  height:100%;width:100%;overflow:hidden}
- .panel{min-width:0;padding:12px 13px;justify-content:center;
-  border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
- .panel:nth-child(2n){border-right:none}
- .panel:nth-child(n+3){border-bottom:none}
- .k{font-size:8.5px;letter-spacing:.5px}
- .big{font-size:23px;letter-spacing:-1px;margin-top:5px}
- .sub{font-size:9.5px;margin-top:3px}
- .delta{font-size:10px;margin-top:4px;gap:4px}
- .dot{width:6px;height:6px}
- .row{gap:12px;margin-top:8px}
- .n{font-size:12px}
- .nl{font-size:7.5px;margin-top:1px}
- .hint{top:8px;right:9px;font-size:8px}
- .empty{font-size:9.5px;margin-top:5px;max-width:20ch}
- .pill{font-size:8px;padding:2px 6px;margin-top:6px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;padding:2px}
+.strip{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px;height:100%;width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel.glow{background:radial-gradient(130% 95% at 8% -10%, var(--accentbg), transparent 58%), var(--card)}
+.k{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;display:flex;align-items:center;gap:8px}
+.k .tag{margin-left:auto;font-size:9px;letter-spacing:.4px;text-transform:none;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.up{background:var(--upbg);color:var(--up)}.tag.down{background:var(--downbg);color:var(--down)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.acc{background:var(--accentbg);color:var(--accent)}
+.big{font-size:clamp(24px,2.6vw,38px);font-weight:800;letter-spacing:-1.4px;line-height:1;margin-top:9px}
+.big small{font-size:.42em;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:3px}
+.sub{font-size:10.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub b{color:var(--text);font-weight:700}
+.body{margin-top:auto;padding-top:10px}
+/* bank rows: avatar · bar · amount */
+.rows{display:flex;flex-direction:column;gap:7px}
+.r{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center}
+.av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.2px}
+.av.b{background:#2f6fed}.av.c{background:#7c5cff}.av.d{background:#2aa36b}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.bar i.up{background:var(--up)}.bar i.down{background:var(--down)}.bar i.mute{background:var(--c3)}
+.r .v{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.r .v b{color:var(--text)}
+/* ring + legend */
+.ring{display:flex;align-items:center;gap:14px}
+.ring svg{width:64px;height:64px;flex:0 0 auto;transform:rotate(-90deg)}
+.ring .c{font-size:15px;font-weight:800;fill:var(--text)}
+.leg{display:flex;flex-direction:column;gap:5px;min-width:0}
+.li{display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:10.5px;color:var(--muted)}
+.li i{width:7px;height:7px;border-radius:50%;display:block}
+.li b{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+/* stacked bar */
+.stack{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--track);gap:2px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.legend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.empty{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
+.pill{display:inline-block;font-size:9px;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:10px;background:var(--soft);color:var(--muted);margin-top:9px}
+@media (max-width:760px){
+ .strip{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}
+ .panel{padding:11px 12px 10px;border-radius:12px}
+ .big{font-size:21px;letter-spacing:-.9px;margin-top:6px}
+ .sub{font-size:9.5px}.ring svg{width:52px;height:52px}.ring .c{font-size:12px}
+ .k{font-size:8.5px}.k .tag{font-size:8px;padding:2px 6px}
 }
-
-/* Native scrollbars render light-mode white on a dark panel unless the page
-   declares which way it leans. Declare it, then restyle the bar so it reads as
-   part of the widget instead of the browser. Kept at the end of the sheet on
-   purpose — an earlier version of this sat above the dark media query and was
-   silently overridden. */
 :root{color-scheme:light dark}
 *{scrollbar-width:thin;scrollbar-color:#c9c9c7 transparent}
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#c9c9c7;border-radius:9px;
- border:3px solid transparent;background-clip:content-box}
-::-webkit-scrollbar-thumb:hover{background:#aeaeac;background-clip:content-box}
-::-webkit-scrollbar-corner{background:transparent}
-@media (prefers-color-scheme:dark){
-  *{scrollbar-color:#3b3b3b transparent}
-  ::-webkit-scrollbar-thumb{background:#3b3b3b;background-clip:content-box}
-  ::-webkit-scrollbar-thumb:hover{background:#525252;background-clip:content-box}
-}
-
-/* ── Touch (iPad) ─────────────────────────────────────────── */
-@media (pointer: coarse){
-  .row, a{min-height:44px}
-  .row{padding-top:11px;padding-bottom:11px}
-}
+@media (prefers-color-scheme:dark){*{scrollbar-color:#3b3b3b transparent}}
 </style></head><body>
 <div class="strip">
 
   <!-- 1 · Cash position -->
-  <div class="panel click" id="pCash" title="Click to cycle accounts">
-    <div class="hint" id="cashHint"></div>
-    <div class="k">Cash position</div>
+  <div class="panel glow" id="pCash">
+    <div class="k">Cash position<span class="tag" id="cashTag">Not connected</span></div>
     <div class="big" id="cashBig">—</div>
     <div class="sub" id="cashSub">loading</div>
-    <div id="cashDetail"></div>
+    <div class="body" id="cashDetail"></div>
   </div>
 
   <!-- 2 · Outstanding AR -->
   <div class="panel">
-    <div class="k">Outstanding invoices</div>
+    <div class="k">Outstanding invoices<span class="tag" id="arTag">—</span></div>
     <div class="big" id="arBig">—</div>
-    <div class="delta flat" id="arDelta">—</div>
-    <div class="row">
-      <div><div class="n" id="arClients">—</div><div class="nl">Clients</div></div>
-      <div><div class="n" id="arOldest">—</div><div class="nl">Oldest</div></div>
-    </div>
+    <div class="sub" id="arSub">—</div>
+    <div class="body"><div class="ring">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--track)" stroke-width="3.6"/><g id="arRing"></g><text class="c" x="18" y="18" text-anchor="middle" dominant-baseline="central" transform="rotate(90 18 18)" id="arCount">0</text></svg>
+      <div class="leg" id="arLeg"></div>
+    </div></div>
   </div>
 
   <!-- 3 · Monthly burn -->
   <div class="panel">
-    <div class="k">Monthly burn</div>
+    <div class="k">Monthly burn<span class="tag" id="burnTag">—</span></div>
     <div class="big" id="burnBig">—</div>
     <div class="sub" id="burnSub">contractors, software, utilities</div>
-    <div class="row">
-      <div><div class="n" id="burnYear">—</div><div class="nl">Per year</div></div>
-      <div><div class="n" id="burnItems">—</div><div class="nl">Line items</div></div>
-    </div>
+    <div class="body"><div class="stack" id="burnStack"></div><div class="legend" id="burnLeg"></div></div>
   </div>
 
   <!-- 4 · Monthly net -->
   <div class="panel">
-    <div class="k">Retainer income vs burn</div>
+    <div class="k">Retainers vs burn<span class="tag" id="netTag">—</span></div>
     <div class="big" id="netBig">—</div>
     <div class="sub" id="netSub">—</div>
-    <div class="row">
-      <div><div class="n" id="netClients">—</div><div class="nl">Retainers</div></div>
-      <div><div class="n" id="netCover">—</div><div class="nl">Burn covered</div></div>
-    </div>
+    <div class="body rows" id="netRows"></div>
   </div>
 
 </div>
@@ -130,65 +109,86 @@ const usdk = n => n == null ? "—" : (Math.abs(n) >= 1000
   : "$" + Math.round(n));
 let D = null, ai = 0;
 
+const esc = x => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const initials = n => String(n || "?").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const AV = ["", "b", "c", "d"];
+
 function render(){
   if(!D) return;
   const s = D.summary;
 
-  /* ---- 1 · Cash ---- */
+  /* ---- 1 · Cash: cash only, by bank, with a share bar per bank ---- */
   const accts = D.accounts || [];
   const known = accts.filter(a => a.balance != null);
   if(s.cashOnHand == null){
-    cashBig.textContent = "Not connected";
-    cashBig.style.fontSize = "clamp(17px,1.9vw,24px)";
-    cashBig.style.letterSpacing = "-0.5px";
-    cashSub.textContent = accts.length + " accounts staged, no balances yet";
-    cashDetail.innerHTML = '<span class="pill">Awaiting connection</span>';
-    cashHint.textContent = "";
-    pCash.classList.remove("click");
+    cashTag.textContent = "Not connected"; cashTag.className = "tag";
+    cashBig.textContent = "—";
+    cashSub.textContent = "Link a bank on the Balances tab";
+    cashDetail.innerHTML = '<div class="empty">Checking and savings land here, by bank, the moment one is linked.</div>';
   } else {
-    const a = known[ai % known.length];
+    cashTag.textContent = "Live"; cashTag.className = "tag up";
     cashBig.textContent = usd(s.cashOnHand);
-    cashSub.textContent = "across " + known.length + " accounts";
-    let html = '<div class="row"><div><div class="n">' + usd(s.cardBalance) + '</div><div class="nl">Card balance</div></div>';
-    if(s.cardUtilization != null){
-      const c = s.cardUtilization > 70 ? "var(--down)" : s.cardUtilization > 30 ? "var(--warn)" : "var(--up)";
-      html += '<div><div class="n" style="color:' + c + '">' + s.cardUtilization + '%</div><div class="nl">Utilization</div></div>';
-    }
-    html += '</div>';
-    cashDetail.innerHTML = html;
-    cashHint.textContent = known.length > 1 ? "click" : "";
+    const bits = [];
+    if(s.cashPending) bits.push("<b>" + usdk(s.cashPending) + "</b> pending");
+    if(s.invested) bits.push("<b>" + usdk(s.invested) + "</b> invested");
+    if(s.cardBalance) bits.push("<b>" + usdk(s.cardBalance) + "</b> on cards");
+    cashSub.innerHTML = bits.length ? bits.join(" · ") : "across " + known.length + " account" + (known.length === 1 ? "" : "s");
+    // group by bank, biggest first, three rows max
+    const byBank = new Map();
+    for(const a of known) byBank.set(a.institution, (byBank.get(a.institution) || 0) + a.balance);
+    const banks = [...byBank.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const top = Math.max(1, ...banks.map(b => b[1]));
+    cashDetail.innerHTML = '<div class="rows">' + banks.map(([name, bal], i) =>
+      '<div class="r" title="' + esc(name) + '"><span class="av ' + AV[i % AV.length] + '">' + esc(initials(name)) + '</span>'
+      + '<div class="bar"><i style="width:' + Math.max(3, Math.round(100 * bal / top)) + '%"></i></div>'
+      + '<span class="v"><b>' + usd(bal) + '</b></span></div>').join("") + '</div>';
   }
 
-  /* ---- 2 · Outstanding AR ---- */
+  /* ---- 2 · Outstanding AR: ring of overdue / sent / draft ---- */
+  const rows = D.ar || [];
+  const sumBy = f => Math.round(rows.filter(f).reduce((t, r) => t + (r.amount || 0), 0));
+  const over = sumBy(r => (r.daysOverdue || 0) > 0 && r.status !== "Draft");
+  const draft = sumBy(r => r.status === "Draft");
+  const sent = Math.max(0, Math.round(s.arTotal || 0) - over - draft);
   arBig.textContent = usd(s.arTotal);
-  if(s.arOverdue > 0){
-    arDelta.className = "delta down";
-    arDelta.innerHTML = '<span class="dot" style="background:var(--down)"></span>' + usd(s.arOverdue) + ' overdue';
-  } else {
-    arDelta.className = "delta flat";
-    arDelta.textContent = "None overdue";
-  }
-  arClients.textContent = (D.arByClient || []).length;
-  const oldest = Math.max(0, ...(D.ar || []).map(i => i.daysOverdue || 0));
-  arOldest.textContent = oldest ? oldest + "d" : "—";
+  arCount.textContent = rows.length;
+  const oldest = Math.max(0, ...rows.map(i => i.daysOverdue || 0));
+  if(over > 0){ arTag.textContent = usd(over) + " overdue"; arTag.className = "tag down"; arSub.innerHTML = "oldest <b>" + oldest + " days</b> · " + (D.arByClient || []).length + " client" + ((D.arByClient || []).length === 1 ? "" : "s"); }
+  else { arTag.textContent = rows.length ? "On time" : "Clear"; arTag.className = "tag up"; arSub.textContent = (D.arByClient || []).length + " client" + ((D.arByClient || []).length === 1 ? "" : "s") + " · nothing overdue"; }
+  const total = Math.max(1, over + sent + draft);
+  const C = 2 * Math.PI * 15.5; let off = 0;
+  const segs = [["var(--down)", over], ["var(--accent)", sent], ["var(--c3)", draft]].filter(x => x[1] > 0);
+  arRing.innerHTML = segs.map(([col, v]) => { const len = C * v / total; const o = off; off += len;
+    return '<circle cx="18" cy="18" r="15.5" fill="none" stroke="' + col + '" stroke-width="3.6" stroke-linecap="butt" stroke-dasharray="' + (len - (segs.length > 1 ? 1 : 0)) + ' ' + C + '" stroke-dashoffset="' + (-o) + '"/>'; }).join("");
+  arLeg.innerHTML = [["var(--down)", "Overdue", over], ["var(--accent)", "Sent", sent], ["var(--c3)", "Draft", draft]]
+    .map(([c, l, v]) => '<div class="li"><i style="background:' + c + '"></i><span>' + l + '</span><b>' + usdk(v) + '</b></div>').join("");
 
-  /* ---- 3 · Monthly burn ---- */
+  /* ---- 3 · Monthly burn: stacked by category ---- */
   burnBig.textContent = usd(s.monthlyBurn);
-  burnYear.textContent = usdk(s.monthlyBurn * 12);
-  burnItems.textContent = (D.burn.categories || []).reduce((a,c) => a + c.items.length, 0);
+  burnTag.textContent = usdk(s.monthlyBurn * 12) + " / yr"; burnTag.className = "tag";
+  const cats = (D.burn.categories || []).slice().sort((a, b) => b.amount - a.amount);
+  const items = cats.reduce((a, c) => a + c.items.length, 0);
+  burnSub.innerHTML = "<b>" + items + "</b> line items · " + cats.slice(0, 3).map(c => c.category.toLowerCase().replace("/apps", "")).join(", ");
+  const btot = Math.max(1, cats.reduce((t, c) => t + c.amount, 0));
+  const cols = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)"];
+  burnStack.innerHTML = cats.slice(0, 4).map((c, i) => '<i style="width:' + (100 * c.amount / btot) + '%;background:' + cols[i] + '" title="' + esc(c.category) + ' ' + usd(c.amount) + '"></i>').join("");
+  burnLeg.innerHTML = cats.slice(0, 4).map((c, i) => '<span><i style="background:' + cols[i] + '"></i>' + esc(c.category.replace("Software/Apps", "Software").replace("Streaming/Entertainment", "Streaming")) + ' <b>' + usdk(c.amount) + '</b></span>').join("");
 
-  /* ---- 4 · Net ---- */
-  netBig.textContent = (s.monthlyNet >= 0 ? "+" : "−") + usd(Math.abs(s.monthlyNet));
-  netBig.style.color = s.monthlyNet >= 0 ? "var(--up)" : "var(--down)";
-  netSub.textContent = usd(s.mrr) + " in · " + usd(s.monthlyBurn) + " out";
-  netClients.textContent = (D.retainers || []).length;
-  const cov = s.monthlyBurn ? Math.round(s.mrr / s.monthlyBurn * 100) : null;
-  netCover.textContent = cov == null ? "—" : cov + "%";
-  netCover.style.color = cov != null && cov >= 100 ? "var(--up)" : "var(--warn)";
+  /* ---- 4 · Retainers vs burn: two bars on one scale ---- */
+  const net = s.monthlyNet, mrr = s.mrr || 0, burn = s.monthlyBurn || 0;
+  netBig.textContent = (net >= 0 ? "+" : "−") + usd(Math.abs(net));
+  netBig.style.color = net >= 0 ? "var(--up)" : "var(--down)";
+  const cov = burn ? Math.round(mrr / burn * 100) : null;
+  netTag.textContent = cov == null ? "—" : cov + "% covered"; netTag.className = "tag " + (cov != null && cov >= 100 ? "up" : "warn");
+  const nR = (D.retainers || []).filter(r => r.active !== false).length;
+  netSub.innerHTML = "<b>" + nR + "</b> retainer" + (nR === 1 ? "" : "s") + " · " + usdk(mrr) + " in, " + usdk(burn) + " out";
+  const scale = Math.max(1, mrr, burn);
+  netRows.innerHTML =
+    '<div class="r"><span class="av d" title="Retainers in">\u2191</span><div class="bar"><i class="up" style="width:' + Math.round(100 * mrr / scale) + '%"></i></div><span class="v"><b>' + usdk(mrr) + '</b></span></div>'
+    + '<div class="r"><span class="av" style="background:var(--c3)" title="Burn out">\u2193</span><div class="bar"><i class="mute" style="width:' + Math.round(100 * burn / scale) + '%"></i></div><span class="v"><b>' + usdk(burn) + '</b></span></div>';
 }
 
 function cycle(){ const known=(D.accounts||[]).filter(a=>a.balance!=null); if(known.length>1){ai=(ai+1)%known.length;render();} }
-document.getElementById("pCash").addEventListener("click", cycle);
 
 function load(){
   // Try the published feed first, fall back to a sibling finance-data.js
@@ -208,6 +208,7 @@ function load(){
       render();
       applyRows(null);        // local events first: instant, no network
       applyLive();            // then reconcile against the published feed
+      applyCash();
     };
     sc.onerror = () => { sc.remove(); tryLoad(srcs, i+1); };
     document.head.appendChild(sc);
@@ -341,9 +342,43 @@ function applyRows(live){
   render();
 }
 
+/* ── Cash, from the banks linked on wcs-sign…/bank ──────────────────────
+   Read with the Balances key in this embed's hash (#k=wcsb_…), the same key the
+   Balances widget uses. Cash position is cash only: checking, savings and
+   similar. Investments and card balances are shown beside it, never netted
+   against it. Without a key, or before a bank is linked, the tile keeps
+   saying it is not connected. */
+const KEYB = (location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/) || [])[1] || "";
+const BAL_API = "https://wcs-sign.bennett-2b4.workers.dev/api/balances";
+async function applyCash(){
+  if(!KEYB || !D) return;
+  try {
+    const r = await fetch(BAL_API, { headers: { Authorization: "Bearer " + KEYB }, cache: "no-store" });
+    const j = r.ok ? await r.json() : null;
+    if(!j || !j.ok || !j.live || !(j.accounts || []).length) return;
+    const acc = j.accounts;
+    const cash = acc.filter(a => a.type === "cash");
+    const credit = acc.filter(a => a.type === "credit");
+    const sum = (xs, k) => Math.round(xs.reduce((t, a) => t + (a[k] || 0), 0) * 100) / 100;
+    const owed = sum(credit, "owed"), limit = sum(credit, "limit");
+    D.accounts = cash.map(a => ({ name: a.kind, institution: a.inst, type: "checking", last4: a.last4, balance: a.balance, source: "plaid" }));
+    D.summary = Object.assign({}, D.summary, {
+      cashOnHand: sum(cash, "balance"),
+      cashPending: sum(cash, "pending"),
+      invested: sum(acc.filter(a => a.type === "invest"), "balance"),
+      cardBalance: owed,
+      cardLimit: limit || null,
+      cardUtilization: limit ? Math.round(100 * owed / limit) : null,
+    });
+    render();
+  } catch(e) { /* keep what is showing */ }
+}
+
 applyLive();
 setTimeout(() => applyRows(null), 600);   // anything recorded while we were away
 setInterval(applyLive, 30000);
+setTimeout(applyCash, 300);
+setInterval(applyCash, 120000);
 window.addEventListener("storage", e => {
   if(e.key === EVENT_LOG || e.key === TOMBS) applyRows(null);
 });
