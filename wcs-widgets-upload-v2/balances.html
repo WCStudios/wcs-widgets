@@ -28,18 +28,12 @@ button{font:inherit}
 /* bank cards */
 .banks{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
 .total{padding:4px 2px 22px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.share{display:flex;flex-direction:column;gap:9px;margin-top:20px}
-.share .r{display:grid;grid-template-columns:20px minmax(0,1fr) 96px;gap:10px;align-items:center;--brand:#8a8a86}
-.share .av{width:20px;height:20px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;background:var(--brand)}
-.share .av img{width:100%;height:100%;object-fit:cover}
-.share .t{height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
-.share .t i{display:block;height:100%;border-radius:3px;background:var(--brand);transition:width .5s ease}
-.share .v{text-align:right;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.share .v small{display:inline-block;min-width:30px;font-weight:600;color:var(--faint);margin-left:6px;font-size:10px}
+.share{display:flex;gap:3px;height:8px;margin-top:18px;border-radius:4px;overflow:hidden}
+.share i{display:block;height:100%;background:var(--brand,#8a8a86);transition:flex-grow .5s ease}
 .total .big{font-size:clamp(32px,4vw,40px);font-weight:800;letter-spacing:-1.6px;line-height:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .total .big small{font-size:.55em;font-weight:700;letter-spacing:-.4px;color:var(--faint);margin-left:-9px}
 .total .big .flag{align-self:center}
-.total .split{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.total .split{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap}
 .total .split div{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--faint)}
 .total .split i{width:7px;height:7px;border-radius:50%;display:block}
 .total .split b{color:var(--text);font-weight:700;font-size:12px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
@@ -170,10 +164,7 @@ function paint(){
   const pool = Math.max(1, ranked.reduce((t, g) => t + (g.total || 0), 0));
   const share = ranked.length > 1 ? '<div class="share">' + ranked.map(g => {
       const tint = brandOf(g), pct = Math.round(100 * (g.total || 0) / pool);
-      return '<div class="r" data-inst="' + esc(g.inst) + '"' + (tint ? ' style="--brand:' + tint + '"' : '') + '>'
-        + '<div class="av">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="">' : esc(initial(g.inst))) + '</div>'
-        + '<div class="t"><i style="width:' + Math.max(2, pct) + '%"></i></div>'
-        + '<div class="v">' + usd0(g.total) + '<small>' + pct + '%</small></div></div>';
+      return '<i data-inst="' + esc(g.inst) + '" title="' + esc(g.inst) + ' · ' + pct + '%" style="flex:' + Math.max(1, g.total || 0) + ' 1 0' + (tint ? ';--brand:' + tint : '') + '"></i>';
     }).join('') + '</div>' : '';
   const total = '<div class="total"><div class="big"><span>' + (dot > 0 ? whole.slice(0, dot) : whole) + '</span>' + (dot > 0 ? '<small>' + whole.slice(dot) + '</small>' : '') + flag + '</div>' + split + share + '</div>';
   document.getElementById("banks").innerHTML = total
@@ -181,15 +172,16 @@ function paint(){
     + (cardG.length ? '<div class="sec gap">Credit cards</div><div class="grid">' + cardG.map(card).join("") + '</div>' : '')
     + (!groups.length ? '<div class="empty">No accounts to show yet.</div>' : '');
   document.querySelectorAll(".bank").forEach(b => b.addEventListener("click", () => openBank(b.dataset.inst)));
-  document.querySelectorAll(".bank .lb img, .share .av img").forEach(tintFromLogo);
+  document.querySelectorAll(".bank .lb img").forEach(tintFromLogo);
   if(openInst) fillOverlay(false);
 }
 
 /* Plaid gives several banks the same primary colour, so the block takes its tint from the logo itself. */
 const tintCache = {};
 function tintFromLogo(img){
-  const btn = img.closest(".bank, .r"), key = img.getAttribute("src");
-  const apply = c => { if(c) btn.style.setProperty("--brand", c); };
+  const btn = img.closest(".bank"), key = img.getAttribute("src");
+  const apply = c => { if(!c) return; btn.style.setProperty("--brand", c);
+    document.querySelectorAll(".share i").forEach(i => { if(i.dataset.inst === btn.dataset.inst) i.style.setProperty("--brand", c); }); };
   if(tintCache[key] !== undefined) return apply(tintCache[key]);
   const run = () => {
     try {
