@@ -33,12 +33,11 @@ button{font:inherit}
 .bank .logo{background:var(--soft);border-right:1px solid var(--hair);display:flex;align-items:center;justify-content:center;min-height:100%}
 .bank .logo img{width:36px;height:36px;object-fit:contain;border-radius:9px}
 .bank .logo i{font-style:normal;font-size:15px;font-weight:800;color:var(--muted);width:36px;height:36px;border-radius:9px;background:var(--line);display:flex;align-items:center;justify-content:center}
-.bank .body{padding:12px 26px 12px 12px;min-width:0}
+.bank .body{padding:13px 12px 13px 12px;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .bank:hover{border-color:var(--faint)}
 .bank::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
 .bank.credit::before{background:var(--accent);opacity:.75}
 .bank.stale::before{background:repeating-linear-gradient(180deg,var(--over) 0 4px,transparent 4px 8px)}
-.bank::after{content:"\203A";position:absolute;right:12px;top:11px;color:var(--faint);font-size:16px;line-height:1;opacity:.6}
 .inst{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;display:flex;align-items:center;gap:7px}
 .inst .n{font-weight:700;letter-spacing:.3px;text-transform:none;color:var(--faint);opacity:.8}
 .inst .warn{color:var(--over);text-transform:none;letter-spacing:0}
@@ -54,17 +53,26 @@ button{font:inherit}
 .kinds span{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:var(--muted);background:var(--soft);padding:2px 6px;border-radius:4px}
 
 /* overlay: one bank, its accounts, its activity — floats over the widget */
-.ov{position:absolute;inset:0;z-index:5;display:none;align-items:stretch;justify-content:center;padding:10px;background:rgba(0,0,0,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ov{position:absolute;inset:0;z-index:5;display:none;align-items:stretch;justify-content:center;padding:18px 12px;background:rgba(0,0,0,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ov.on{display:flex}
 .sheet{width:100%;max-width:620px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;animation:up .18s ease-out}
 @keyframes up{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-.oh{display:flex;align-items:flex-start;gap:12px;padding:13px 15px 11px 13px;border-bottom:1px solid var(--line)}
+.oh{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 14px 14px;border-bottom:1px solid var(--line)}
 .oh .inst{margin-bottom:6px}
 .oh .bal{margin-top:0;font-size:clamp(22px,2.4vw,27px)}
 .oh .sub{margin-top:4px}
 .x{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px;flex:0 0 auto;margin-top:1px}
 .x:hover{color:var(--text);border-color:var(--faint)}
-.ob{flex:1;min-height:0;overflow-y:auto;padding:0 15px 14px}
+.ob{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 16px;background:var(--panel)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.chip .nm{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .nm small{font-weight:600;color:var(--faint);margin-left:5px}
+.chip .amt{font-size:16px;font-weight:800;letter-spacing:-.4px;margin-top:5px;font-variant-numeric:tabular-nums}
+.chip .amt.owed{color:var(--accent)}
+.chip .ty{font-size:10px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 11px 6px;margin-top:4px}
+.card .tx:last-child{border-bottom:0}
 .sec{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;margin:13px 0 6px}
 .acct{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--hair)}
 .acct .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -147,8 +155,7 @@ function paint(){
 function card(g){
     const n = g.accounts.length;
     const creditOnly = g.kind === "credit";
-    const head = '<div class="inst">' + esc(g.inst) + '<span class="n">' + n + (n === 1 ? ' account' : ' accounts') + '</span>'
-      + (g.stale ? '<span class="warn">needs login</span>' : '') + '</div>';
+    const head = '<div class="inst">' + esc(g.inst) + (g.stale ? '<span class="warn">needs login</span>' : '') + '</div>';
     let body;
     if(creditOnly){
       body = '<div class="bal owed">' + usd(g.owed) + '</div>'
@@ -161,7 +168,7 @@ function card(g){
       body = '<div class="bal">' + usd(g.total) + '</div>'
         + '<div class="sub">' + (bits.length ? bits.join(' · ') : (g.invest && !g.cash ? 'Invested' : 'Available now')) + '</div>';
     }
-    const kinds = n > 1 ? '<div class="kinds">' + g.accounts.slice(0,4).map(a => '<span>' + esc(shortKind(a)) + '</span>').join('') + (n > 4 ? '<span>+' + (n-4) + '</span>' : '') + '</div>' : '';
+    const kinds = '';
     const logo = '<div class="logo">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="" onerror="this.outerHTML=\'<i>' + esc(initial(g.inst)) + '</i>\'">' : '<i>' + esc(initial(g.inst)) + '</i>') + '</div>';
     return '<button class="bank' + (creditOnly ? ' credit' : '') + (g.stale ? ' stale' : '') + '" data-inst="' + esc(g.inst) + '" title="Accounts and recent activity">'
       + logo + '<div class="body">' + head + body + kinds + '</div></button>';
@@ -212,11 +219,12 @@ function fillOverlay(fetchTx){
     const credit = a.type === "credit";
     const ty = credit ? (a.limit ? usd0(Math.max(a.limit - a.owed, 0)) + ' available of ' + usd0(a.limit) : 'credit card')
              : a.type === "invest" ? 'investment' : (a.pending ? usd0(a.pending) + ' pending' : 'available now');
-    return '<div class="acct"><div style="min-width:0"><div class="nm">' + esc(a.kind) + (a.last4 ? '<small>··' + esc(a.last4) + '</small>' : '') + '</div><div class="ty">' + esc(ty) + '</div></div>'
-      + '<div class="amt"><b class="' + (credit ? 'owed' : '') + '">' + usd(credit ? a.owed : a.balance) + '</b>' + (credit ? '<small>owed</small>' : '') + '</div></div>';
+    return '<div class="chip"><div class="nm">' + esc(a.kind) + (a.last4 ? '<small>··' + esc(a.last4) + '</small>' : '') + '</div>'
+      + '<div class="amt' + (credit ? ' owed' : '') + '">' + usd(credit ? a.owed : a.balance) + '</div><div class="ty">' + esc(ty) + '</div></div>';
   }).join("");
   const ob = document.getElementById("ob");
-  ob.innerHTML = '<div class="sec">Accounts</div>' + accts + '<div class="sec">Recent activity</div><div id="txl">' + (txCache[openInst] ? '' : '<div class="empty">Loading…</div>') + '</div>';
+  ob.innerHTML = '<div class="sec">Accounts</div><div class="chips">' + accts + '</div>'
+    + '<div class="sec" style="margin-top:16px">Recent activity</div><div class="card" id="txl">' + (txCache[openInst] ? '' : '<div class="empty">Loading…</div>') + '</div>';
   if(txCache[openInst]) paintTx(txCache[openInst], g);
   if(fetchTx || !txCache[openInst]) loadTx(g);
 }
