@@ -12,7 +12,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;co
  padding:clamp(13px,1.6vw,20px);position:relative;overflow:hidden}
 button{font:inherit}
 .wrap{height:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;
- background:radial-gradient(130% 60% at 8% -6%, var(--accentbg), transparent 58%), var(--panel)}
+ background:radial-gradient(90% 150px at 12% -30px, var(--accentbg), transparent 100%) no-repeat, var(--panel)}
 :root{--chip:#fff}
 @media (prefers-color-scheme:dark){:root{--chip:#242424}}
 
@@ -27,7 +27,15 @@ button{font:inherit}
 
 /* bank cards */
 .banks{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
-.total{padding:4px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.total{padding:4px 2px 22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.share{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+.share .r{display:grid;grid-template-columns:20px minmax(0,1fr) 96px;gap:10px;align-items:center;--brand:#8a8a86}
+.share .av{width:20px;height:20px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;background:var(--brand)}
+.share .av img{width:100%;height:100%;object-fit:cover}
+.share .t{height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.share .t i{display:block;height:100%;border-radius:3px;background:var(--brand);transition:width .5s ease}
+.share .v{text-align:right;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.share .v small{display:inline-block;min-width:30px;font-weight:600;color:var(--faint);margin-left:6px;font-size:10px}
 .total .big{font-size:clamp(32px,4vw,40px);font-weight:800;letter-spacing:-1.6px;line-height:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .total .big small{font-size:.55em;font-weight:700;letter-spacing:-.4px;color:var(--faint);margin-left:-9px}
 .total .big .flag{align-self:center}
@@ -37,7 +45,7 @@ button{font:inherit}
 .total .split b{color:var(--text);font-weight:700;font-size:12px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
 .banks .sec{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 10px}
 .banks .sec::after{content:"";flex:1;height:1px;background:var(--line)}
-.banks .sec.gap{margin-top:20px}
+.banks .sec.gap{margin-top:24px}
 .grid{display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;align-content:start;gap:8px}
 .bank{--brand:#8a8a86;text-align:left;width:100%;position:relative;overflow:hidden;cursor:pointer;color:inherit;padding:0;
  display:grid;grid-template-columns:118px minmax(0,1fr);min-height:118px;border:1px solid var(--line);border-radius:14px;
@@ -158,20 +166,29 @@ function paint(){
   const sum = (T.cash || 0) + (T.invest || 0);
   const whole = usd(sum), dot = whole.lastIndexOf(".");
   const split = (T.cash && T.invest) ? '<div class="split"><div><i style="background:var(--text)"></i><b>' + usd0(T.cash) + '</b> cash</div><div><i style="background:var(--muted);opacity:.6"></i><b>' + usd0(T.invest) + '</b> invested</div></div>' : '';
-  const total = '<div class="total"><div class="big"><span>' + (dot > 0 ? whole.slice(0, dot) : whole) + '</span>' + (dot > 0 ? '<small>' + whole.slice(dot) + '</small>' : '') + flag + '</div>' + split + '</div>';
+  const ranked = cashG.slice().sort((a, b) => (b.total || 0) - (a.total || 0));
+  const pool = Math.max(1, ranked.reduce((t, g) => t + (g.total || 0), 0));
+  const share = ranked.length > 1 ? '<div class="share">' + ranked.map(g => {
+      const tint = brandOf(g), pct = Math.round(100 * (g.total || 0) / pool);
+      return '<div class="r" data-inst="' + esc(g.inst) + '"' + (tint ? ' style="--brand:' + tint + '"' : '') + '>'
+        + '<div class="av">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="">' : esc(initial(g.inst))) + '</div>'
+        + '<div class="t"><i style="width:' + Math.max(2, pct) + '%"></i></div>'
+        + '<div class="v">' + usd0(g.total) + '<small>' + pct + '%</small></div></div>';
+    }).join('') + '</div>' : '';
+  const total = '<div class="total"><div class="big"><span>' + (dot > 0 ? whole.slice(0, dot) : whole) + '</span>' + (dot > 0 ? '<small>' + whole.slice(dot) + '</small>' : '') + flag + '</div>' + split + share + '</div>';
   document.getElementById("banks").innerHTML = total
     + (cashG.length ? '<div class="sec">Debit cards</div><div class="grid">' + cashG.map(card).join("") + '</div>' : '')
     + (cardG.length ? '<div class="sec gap">Credit cards</div><div class="grid">' + cardG.map(card).join("") + '</div>' : '')
     + (!groups.length ? '<div class="empty">No accounts to show yet.</div>' : '');
   document.querySelectorAll(".bank").forEach(b => b.addEventListener("click", () => openBank(b.dataset.inst)));
-  document.querySelectorAll(".bank .lb img").forEach(tintFromLogo);
+  document.querySelectorAll(".bank .lb img, .share .av img").forEach(tintFromLogo);
   if(openInst) fillOverlay(false);
 }
 
 /* Plaid gives several banks the same primary colour, so the block takes its tint from the logo itself. */
 const tintCache = {};
 function tintFromLogo(img){
-  const btn = img.closest(".bank"), key = img.getAttribute("src");
+  const btn = img.closest(".bank, .r"), key = img.getAttribute("src");
   const apply = c => { if(c) btn.style.setProperty("--brand", c); };
   if(tintCache[key] !== undefined) return apply(tintCache[key]);
   const run = () => {
@@ -192,9 +209,10 @@ function tintFromLogo(img){
   img.complete && img.naturalWidth ? run() : img.addEventListener("load", run, { once: true });
 }
 
+const brandOf = g => g.color && /^#[0-9a-f]{6}$/i.test(g.color) && g.color.toLowerCase() !== "#00668f" ? g.color : "";
 function card(g){
     const creditOnly = g.kind === "credit";
-    const tint = g.color && /^#[0-9a-f]{6}$/i.test(g.color) && g.color.toLowerCase() !== "#00668f" ? g.color : "";
+    const tint = brandOf(g);
     const lb = '<div class="lb">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="">' : '<i>' + esc(initial(g.inst)) + '</i>') + '</div>';
     const amount = creditOnly ? '<div class="bal owed">' + usd(g.owed) + '</div>' : '<div class="bal">' + usd(g.total) + '</div>';
     const foot = creditOnly ? '<div class="foot">Owed' + (g.limit ? ' · ' + usd0(Math.max(g.limit - g.owed, 0)) + ' available' : '') + '</div>'
