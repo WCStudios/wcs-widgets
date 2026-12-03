@@ -1,166 +1,229 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Balances</title>
 <style>
-:root{--bg:#fff;--panel:#fafaf9;--line:#e9e9e7;
- --text:#191918;--muted:#5f5f5c;--faint:#8f8f8b;--accent:#d4551f;--soft:#f2f2f0;
- --over:#c2410c;--overbg:rgba(194,65,12,.10);
- --good:#15803d;--track:rgba(212,85,31,.16)}
-@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#1f1f1f;--line:#2e2e2e;
- --text:#f2f2f0;--muted:#a3a39e;--faint:#7c7c78;--accent:#f97b47;--soft:#262626;
- --over:#ff8a6b;--overbg:rgba(255,138,107,.13);
- --good:#5ddd91;--track:rgba(249,123,71,.20)}}
-*{margin:0;box-sizing:border-box}
-html,body{height:100%;width:100%;background:var(--bg)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text);
- -webkit-font-smoothing:antialiased;position:relative}
+:root{--bg:#fff;--panel:#fafaf9;--line:#e9e9e7;--hair:#f2f2f0;
+ --text:#191918;--muted:#5f5f5c;--faint:#8f8f8b;--accent:#d4551f;--accentbg:rgba(212,85,31,.10);--soft:#f2f2f0;
+ --over:#c2410c;--overbg:rgba(194,65,12,.10);--good:#15803d;--goodbg:rgba(21,128,61,.10);--track:rgba(212,85,31,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#1f1f1f;--line:#2e2e2e;--hair:#262626;
+ --text:#f2f2f0;--muted:#a3a39e;--faint:#7c7c78;--accent:#f97b47;--accentbg:rgba(249,123,71,.14);--soft:#262626;
+ --over:#ff8a6b;--overbg:rgba(255,138,107,.13);--good:#5ddd91;--goodbg:rgba(93,221,145,.13);--track:rgba(249,123,71,.20)}}
+*{margin:0;box-sizing:border-box}html,body{width:100%;height:100%;background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+ padding:clamp(13px,1.6vw,20px);position:relative;overflow:hidden}
+button{font:inherit}
+.wrap{height:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden}
 
-.strip{display:flex;height:100%;width:100%;overflow-x:auto}
-.panel{flex:1 1 0;min-width:172px;padding:clamp(14px,1.5vw,20px);border-right:1px solid var(--line);
- display:flex;flex-direction:column;justify-content:center;position:relative}
-.panel:last-child{border-right:none}
+/* summary line */
+.sum{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sum .k{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700}
+.sum .v{display:block;font-size:17px;font-weight:800;letter-spacing:-.5px;margin-top:3px;line-height:1}
+.sum .v.owed{color:var(--accent)}
+.sum .v.in{color:var(--muted)}
+.flag{margin-left:auto;font-size:8px;letter-spacing:.9px;text-transform:uppercase;font-weight:800;color:var(--faint);
+ border:1px dashed var(--line);border-radius:4px;padding:3px 6px;align-self:center}
 
-.inst{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;
- display:flex;align-items:center;gap:6px}
-.last4{color:var(--faint);opacity:.6;font-weight:700;letter-spacing:.5px}
-.kind{font-size:10.5px;color:var(--muted);margin-top:3px}
-
-/* Proportional figures on purpose — tabular-nums gives every digit a zero's
-   width, which reads loose at display size. Tabular is for columns. */
-.bal{font-size:clamp(23px,2.7vw,33px);font-weight:800;letter-spacing:-1.3px;line-height:1;margin-top:11px}
+/* bank cards */
+.banks{display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;align-content:start;gap:8px;overflow-y:auto;flex:1;min-height:0;padding-right:2px}
+@media (min-width:620px){.banks{grid-template-columns:1fr 1fr}}
+.bank{text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 13px 12px 14px;
+ position:relative;overflow:hidden;cursor:pointer;color:inherit;display:block}
+.bank:hover{border-color:var(--faint)}
+.bank::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
+.bank.credit::before{background:var(--accent);opacity:.75}
+.bank.stale::before{background:repeating-linear-gradient(180deg,var(--over) 0 4px,transparent 4px 8px)}
+.bank::after{content:"\203A";position:absolute;right:12px;top:11px;color:var(--faint);font-size:16px;line-height:1;opacity:.6}
+.inst{font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;display:flex;align-items:center;gap:7px}
+.inst .n{font-weight:700;letter-spacing:.3px;text-transform:none;color:var(--faint);opacity:.8}
+.inst .warn{color:var(--over);text-transform:none;letter-spacing:0}
+.bal{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-1.1px;line-height:1;margin-top:9px}
 .bal.owed{color:var(--accent)}
-.sub{font-size:10.5px;color:var(--faint);margin-top:6px;font-variant-numeric:tabular-nums}
+.sub{font-size:10.5px;color:var(--faint);margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub b{color:var(--muted);font-weight:700}
+.meter{margin-top:9px}.track{height:4px;border-radius:3px;background:var(--track);overflow:hidden}
+.fill{height:100%;border-radius:3px;background:var(--accent)}.fill.hot{background:var(--over)}
+.mlab{display:flex;justify-content:space-between;margin-top:5px;font-size:9px;color:var(--faint);font-variant-numeric:tabular-nums}
+.mlab b{color:var(--muted)}.mlab .hot{color:var(--over);font-weight:800}
+.kinds{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.kinds span{font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:var(--muted);background:var(--soft);padding:2px 6px;border-radius:4px}
 
-/* Meter: one ratio against a limit. The unfilled track is a lighter step of
-   the fill's own ramp, so the whole bar reads as one scale. */
-.meter{margin-top:11px}
-.meter.spacer{visibility:hidden}
-.track{height:5px;border-radius:3px;background:var(--track);overflow:hidden}
-.fill{height:100%;border-radius:3px;background:var(--accent);transition:width .4s ease}
-.fill.hot{background:var(--over)}
-.mlab{display:flex;justify-content:space-between;gap:8px;margin-top:6px;
- font-size:9.5px;color:var(--faint);font-variant-numeric:tabular-nums}
-.mlab b{color:var(--muted);font-weight:700}
-.mlab .hot{color:var(--over);font-weight:800}
-
-.flag{position:absolute;top:8px;right:9px;z-index:2;
- font-size:8px;letter-spacing:.9px;text-transform:uppercase;font-weight:800;
- color:var(--faint);border:1px dashed var(--line);border-radius:4px;padding:2px 6px;
- background:var(--bg)}
-
-/* Mobile: the four-across strip becomes a 2x2 stack, same as the finance strip. */
-@media (max-width:640px){
-  .strip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
-   height:100%;width:100%;overflow:hidden}
-  .panel{min-width:0;padding:12px 13px;
-   border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .panel:nth-child(2n){border-right:none}
-  .panel:nth-child(n+3){border-bottom:none}
-  .inst{font-size:8.5px;letter-spacing:.6px}
-  .kind{font-size:9.5px;margin-top:2px}
-  .bal{font-size:21px;letter-spacing:-1px;margin-top:7px}
-  .sub{font-size:9.5px;margin-top:4px}
-  .meter{margin-top:8px}
-  .mlab{font-size:8.5px;margin-top:5px}
-  .flag{top:6px;right:7px;font-size:7.5px;padding:2px 5px}
-}
+/* overlay: one bank, its accounts, its activity */
+.ov{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;padding:clamp(13px,1.6vw,20px)}
+.ov.on{display:flex}
+.oh{display:flex;align-items:flex-start;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.oh .inst{margin-bottom:6px}
+.oh .bal{margin-top:0;font-size:clamp(22px,2.4vw,27px)}
+.oh .sub{margin-top:4px}
+.x{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;flex:0 0 auto}
+.x:hover{color:var(--text);border-color:var(--faint)}
+.ob{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.sec{font-size:9px;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);font-weight:700;margin:13px 0 6px}
+.acct{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--hair)}
+.acct .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .nm small{font-weight:600;color:var(--faint);margin-left:6px;letter-spacing:.3px}
+.acct .ty{font-size:10px;color:var(--faint);margin-top:1px}
+.acct .amt{margin-left:auto;text-align:right;flex:0 0 auto}
+.acct .amt b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;display:block}
+.acct .amt b.owed{color:var(--accent)}
+.acct .amt small{font-size:9.5px;color:var(--faint)}
+.tx{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--hair)}
+.tx .lg{width:26px;height:26px;border-radius:7px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--muted);overflow:hidden}
+.tx .lg img{width:100%;height:100%;object-fit:cover}
+.tx .nm{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx .dt{font-size:10px;color:var(--faint);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .am{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx .am.in{color:var(--good)}
+.tx.pend{opacity:.6}.tx.pend .am::after{content:" \00b7 pending";font-size:9px;font-weight:700;color:var(--faint)}
+.empty{font-size:11.5px;color:var(--faint);padding:14px 2px}
+.more{margin:10px 0 4px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+.more:hover{color:var(--accent);border-color:var(--accent)}
+*{scrollbar-width:thin;scrollbar-color:#c9c9c7 transparent}
+@media (prefers-color-scheme:dark){*{scrollbar-color:#3b3b3b transparent}}
+:root{color-scheme:light dark}
 </style></head><body>
 
-<div class="flag" title="Placeholder figures — not connected to any bank">Sample data</div>
-<div class="strip" id="strip"></div>
+<div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="banks" id="banks"></div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="oh" id="oh"></div>
+  <div class="ob" id="ob"></div>
+</div>
 
 <script>
-/* ── The only thing you need to edit ──────────────────────────
-   Four slots, in display order. Cash accounts take `balance` (and optionally
-   `pending`). Credit accounts take `owed` and `limit` — the meter and the
-   available figure are derived, so they can never disagree with each other.
-
-   These are placeholder numbers. Nothing here talks to a bank. */
-const ACCOUNTS = [
-  { inst:"Wells Fargo", kind:"Business checking", last4:"4067",
-    type:"cash",   balance:18432.06, pending:1240.00 },
-
-  { inst:"Chase", kind:"Ink Business card", last4:"8641",
-    type:"credit", owed:4218.55, limit:15000 },
-
-  { inst:"B&H Photo", kind:"Payboo store card", last4:"2290",
-    type:"credit", owed:1864.20, limit:6500 },
-
-  { inst:"PayPal", kind:"Business balance", last4:null,
-    type:"cash",   balance:2105.88, pending:340.00 }
-];
-
-/* Above this share of the limit the meter turns red. It always ships with the
-   percentage written beside it, so the state never rests on colour alone. */
+/* Sample figures, shown until a bank is linked. Same shape the live feed sends. */
+const SAMPLE = { live:false, totals:{cash:20537.94, invest:0, pending:1580, owed:6082.75}, groups:[
+  { inst:"Wells Fargo", kind:"cash", cash:18432.06, invest:0, pending:1240, owed:0, limit:0, total:18432.06, accounts:[{kind:"Business checking", last4:"4067", type:"cash", balance:18432.06, pending:1240}] },
+  { inst:"Chase", kind:"credit", cash:0, invest:0, pending:0, owed:4218.55, limit:15000, total:0, accounts:[{kind:"Ink Business card", last4:"8641", type:"credit", owed:4218.55, limit:15000}] },
+  { inst:"B&H Photo", kind:"credit", cash:0, invest:0, pending:0, owed:1864.2, limit:6500, total:0, accounts:[{kind:"Payboo store card", last4:"2290", type:"credit", owed:1864.2, limit:6500}] },
+  { inst:"PayPal", kind:"cash", cash:2105.88, invest:0, pending:340, owed:0, limit:0, total:2105.88, accounts:[{kind:"Business balance", last4:null, type:"cash", balance:2105.88, pending:340}] },
+]};
 const HOT = 0.85;
-
 const usd = n => "$" + Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const usd0 = n => "$" + Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0});
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = s => { const d = new Date(String(s).slice(0,10)+"T12:00:00"); if(isNaN(d)) return "—";
+  const today = new Date(); const diff = Math.round((today.setHours(12,0,0,0) - d) / 86400000);
+  return diff === 0 ? "Today" : diff === 1 ? "Yesterday" : d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
+let D = SAMPLE, openInst = null;
 
-function paint(list, live, meta){
-  // The corner tag only shows when something needs a look: sample figures, or a bank that wants a fresh login.
-  const flag = document.querySelector(".flag");
-  if(!live){ flag.textContent = "Sample data"; flag.title = "Placeholder figures, not connected to any bank"; flag.style.display = ""; }
-  else if(meta && meta.stale){ flag.textContent = "A bank needs a login"; flag.title = "Open wcs-sign…/bank and log in again"; flag.style.display = ""; }
-  else flag.style.display = "none";
-  document.getElementById("strip").innerHTML = list.map(a => {
-  const head = '<div class="inst">' + esc(a.inst)
-             + (a.last4 ? '<span class="last4">••' + esc(a.last4) + '</span>' : '')
-             + '</div><div class="kind">' + esc(a.kind) + '</div>';
-
-  if(a.type === "credit"){
-    const limit = a.limit || 0;
-    const owed  = a.owed || 0;
-    const used  = limit ? Math.min(owed / limit, 1) : 0;
-    const avail = Math.max(limit - owed, 0);
-    const hot   = used >= HOT;
-    const pct   = Math.round(used * 100);
-    return '<div class="panel">' + head
-      + '<div class="bal owed">' + usd(owed) + '</div>'
-      + '<div class="sub"><b>' + usd0(avail) + '</b> available</div>'
-      + '<div class="meter"><div class="track">'
-      +   '<div class="fill' + (hot ? ' hot' : '') + '" style="width:' + (used*100) + '%"></div></div>'
-      +   '<div class="mlab"><span class="' + (hot ? 'hot' : '') + '">' + pct + '% used</span>'
-      +     '<span>of <b>' + usd0(limit) + '</b></span></div>'
-      + '</div></div>';
-  }
-
-  return '<div class="panel">' + head
-    + '<div class="bal">' + usd(a.balance) + '</div>'
-    + '<div class="sub">' + (a.pending
-        ? '<b>' + usd0(a.pending) + '</b> pending'
-        : 'Available now') + '</div>'
-    + '<div class="meter spacer"><div class="track"></div><div class="mlab"><span>&nbsp;</span></div></div>'
-    + '</div>';
-  }).join("");
+function meter(owed, limit){
+  if(!limit) return '';
+  const used = Math.min(owed/limit, 1), hot = used >= HOT;
+  return '<div class="meter"><div class="track"><div class="fill' + (hot?' hot':'') + '" style="width:' + (used*100) + '%"></div></div>'
+    + '<div class="mlab"><span class="' + (hot?'hot':'') + '">' + Math.round(used*100) + '% used</span><span>of <b>' + usd0(limit) + '</b></span></div></div>';
 }
 
-paint(ACCOUNTS, false);
+function paint(){
+  const T = D.totals || {cash:0,invest:0,pending:0,owed:0};
+  const sum = document.getElementById("sum");
+  sum.innerHTML =
+    '<div><span class="k">Cash</span><span class="v">' + usd0(T.cash) + '</span></div>'
+    + (T.invest ? '<div><span class="k">Invested</span><span class="v in">' + usd0(T.invest) + '</span></div>' : '')
+    + (T.owed ? '<div><span class="k">On cards</span><span class="v owed">' + usd0(T.owed) + '</span></div>' : '')
+    + (!D.live ? '<span class="flag" title="Placeholder figures, not connected to any bank">Sample data</span>'
+       : D.stale ? '<span class="flag" title="Open wcs-sign…/bank and log in again" style="color:var(--over);border-color:var(--over)">A bank needs a login</span>' : '');
 
-/* ── Live balances ─────────────────────────────────────────────────────
-   Banks are linked through Plaid on the signing service (wcs-sign…/bank), which
-   reads them every two hours. This widget asks it for the figures with the
-   read-only key at the end of its link (#k=…). That key only reads balances,
-   and it lives in the hash, so it is never sent to GitHub. No key, or no bank
-   linked yet: the sample figures above stay, flagged as samples. */
+  document.getElementById("banks").innerHTML = (D.groups || []).map(g => {
+    const n = g.accounts.length;
+    const creditOnly = g.kind === "credit";
+    const head = '<div class="inst">' + esc(g.inst) + '<span class="n">' + n + (n === 1 ? ' account' : ' accounts') + '</span>'
+      + (g.stale ? '<span class="warn">needs login</span>' : '') + '</div>';
+    let body;
+    if(creditOnly){
+      body = '<div class="bal owed">' + usd(g.owed) + '</div>'
+        + '<div class="sub">' + (g.limit ? '<b>' + usd0(Math.max(g.limit - g.owed, 0)) + '</b> available' : 'owed') + '</div>' + meter(g.owed, g.limit);
+    } else {
+      const bits = [];
+      if(g.pending) bits.push('<b>' + usd0(g.pending) + '</b> pending');
+      if(g.invest && g.cash) bits.push('<b>' + usd0(g.invest) + '</b> invested');
+      if(g.owed) bits.push('<b>' + usd0(g.owed) + '</b> on cards');
+      body = '<div class="bal">' + usd(g.total) + '</div>'
+        + '<div class="sub">' + (bits.length ? bits.join(' · ') : (g.invest && !g.cash ? 'Invested' : 'Available now')) + '</div>';
+    }
+    const kinds = n > 1 ? '<div class="kinds">' + g.accounts.slice(0,4).map(a => '<span>' + esc(shortKind(a)) + '</span>').join('') + (n > 4 ? '<span>+' + (n-4) + '</span>' : '') + '</div>' : '';
+    return '<button class="bank' + (creditOnly ? ' credit' : '') + (g.stale ? ' stale' : '') + '" data-inst="' + esc(g.inst) + '" title="Accounts and recent activity">' + head + body + kinds + '</button>';
+  }).join("") || '<div class="empty">No accounts to show yet.</div>';
+  document.querySelectorAll(".bank").forEach(b => b.addEventListener("click", () => openBank(b.dataset.inst)));
+  if(openInst) fillOverlay(false);
+}
+function shortKind(a){
+  const k = String(a.kind || "").replace(/\.{3}\d{4}$/, "").replace(/\bchecking\b/i, "Checking").trim();
+  return k.length > 18 ? k.slice(0, 17) + "…" : k;
+}
+
+/* ── Overlay ─────────────────────────────────────────────────── */
+let txCache = {}, txLimit = 40;
+function openBank(inst){ openInst = inst; txLimit = 40; document.getElementById("ov").classList.add("on"); fillOverlay(true); }
+function closeBank(){ openInst = null; document.getElementById("ov").classList.remove("on"); }
+document.addEventListener("keydown", e => { if(e.key === "Escape" && openInst) closeBank(); });
+
+function fillOverlay(fetchTx){
+  const g = (D.groups || []).find(x => x.inst === openInst); if(!g){ closeBank(); return; }
+  const creditOnly = g.kind === "credit";
+  document.getElementById("oh").innerHTML =
+    '<div><div class="inst">' + esc(g.inst) + '<span class="n">' + g.accounts.length + (g.accounts.length === 1 ? ' account' : ' accounts') + '</span></div>'
+    + '<div class="bal' + (creditOnly ? ' owed' : '') + '">' + usd(creditOnly ? g.owed : g.total) + '</div>'
+    + '<div class="sub">' + (creditOnly ? 'owed across cards' : [g.cash ? usd0(g.cash) + ' cash' : '', g.invest ? usd0(g.invest) + ' invested' : '', g.pending ? usd0(g.pending) + ' pending' : '', g.owed ? usd0(g.owed) + ' on cards' : ''].filter(Boolean).join(' · ')) + '</div></div>'
+    + '<button class="x" id="ovx" title="Back">✕</button>';
+  document.getElementById("ovx").onclick = closeBank;
+
+  const accts = g.accounts.map(a => {
+    const credit = a.type === "credit";
+    const ty = credit ? (a.limit ? usd0(Math.max(a.limit - a.owed, 0)) + ' available of ' + usd0(a.limit) : 'credit card')
+             : a.type === "invest" ? 'investment' : (a.pending ? usd0(a.pending) + ' pending' : 'available now');
+    return '<div class="acct"><div style="min-width:0"><div class="nm">' + esc(a.kind) + (a.last4 ? '<small>··' + esc(a.last4) + '</small>' : '') + '</div><div class="ty">' + esc(ty) + '</div></div>'
+      + '<div class="amt"><b class="' + (credit ? 'owed' : '') + '">' + usd(credit ? a.owed : a.balance) + '</b>' + (credit ? '<small>owed</small>' : '') + '</div></div>';
+  }).join("");
+  const ob = document.getElementById("ob");
+  ob.innerHTML = '<div class="sec">Accounts</div>' + accts + '<div class="sec">Recent activity</div><div id="txl">' + (txCache[openInst] ? '' : '<div class="empty">Loading…</div>') + '</div>';
+  if(txCache[openInst]) paintTx(txCache[openInst], g);
+  if(fetchTx || !txCache[openInst]) loadTx(g);
+}
+function paintTx(list, g){
+  const el = document.getElementById("txl"); if(!el) return;
+  if(!list.length){ el.innerHTML = '<div class="empty">' + (D.live ? 'No activity yet — the first pull lands within ten minutes of linking.' : 'Link a bank to see activity here.') + '</div>'; return; }
+  const multi = g.accounts.length > 1;
+  const shown = list.slice(0, txLimit);
+  el.innerHTML = shown.map(t => {
+    const inflow = t.amount < 0;
+    const init = String(t.name || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 1).toUpperCase() || "•";
+    return '<div class="tx' + (t.pending ? ' pend' : '') + '" title="' + esc(t.detail || t.name) + '">'
+      + '<div class="lg">' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + esc(init) + '</div>'
+      + '<div style="min-width:0"><div class="nm">' + esc(t.name) + '</div><div class="dt">' + fmtDate(t.date) + (multi && t.kind ? ' · ' + esc(shortKind(t)) : '') + (t.category ? ' · ' + esc(String(t.category).toLowerCase().replace(/_/g, ' ')) : '') + '</div></div>'
+      + '<div class="am' + (inflow ? ' in' : '') + '">' + (inflow ? '+' : '−') + usd(Math.abs(t.amount)) + '</div></div>';
+  }).join("") + (list.length > shown.length ? '<button class="more" id="more">Show more</button>' : '');
+  const m = document.getElementById("more"); if(m) m.onclick = () => { txLimit += 40; paintTx(list, g); };
+}
+async function loadTx(g){
+  if(!KEYB || !D.live){ paintTx([], g); return; }
+  try {
+    const r = await fetch(API + "/txns?inst=" + encodeURIComponent(g.inst) + "&limit=100", { headers: { Authorization: "Bearer " + KEYB }, cache: "no-store" });
+    const j = r.ok ? await r.json() : null;
+    txCache[g.inst] = (j && j.txns) || [];
+  } catch(e){ txCache[g.inst] = txCache[g.inst] || []; }
+  if(openInst === g.inst) paintTx(txCache[g.inst], g);
+}
+
+/* ── Live ─────────────────────────────────────────────────────
+   Banks are linked at wcs-sign…/bank; this widget reads with the read-only key
+   in its hash (#k=). That key reads balances and recent activity, nothing else. */
 const KEYB = (location.hash.match(/[#&]k=([A-Za-z0-9_-]+)/) || [])[1] || "";
 const API = "https://wcs-sign.bennett-2b4.workers.dev/api/balances";
 let liveAt = null;
-
 function applyLive(){
   if(!KEYB) return;
   fetch(API, { headers: { Authorization: "Bearer " + KEYB }, cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(j => {
-      if(!j || !j.ok || !j.live || !(j.accounts || []).length) return;
-      const sig = j.updated + "|" + j.stale + "|" + JSON.stringify(j.accounts);
+      if(!j || !j.ok || !j.live || !(j.groups || []).length) return;
+      const sig = j.updated + "|" + j.stale + "|" + JSON.stringify(j.groups);
       if(sig === liveAt) return;
-      liveAt = sig;
-      paint(j.accounts, true, j);
-    }).catch(() => {});   // stay on what's showing
+      liveAt = sig; D = j; txCache = {}; paint();
+    }).catch(() => {});
 }
-
+paint();
 applyLive();
 setInterval(applyLive, 120000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) applyLive(); });
