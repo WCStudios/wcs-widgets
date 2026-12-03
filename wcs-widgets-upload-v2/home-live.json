@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:15:07.905Z",
+ "updated": "2026-12-03T06:02:56.445Z",
  "source": "worker",
  "tasks": {
   "open": 27,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Cascade CBX - 2026 Andrew Fisher Spot",
   "id": "3ce421efc766804a93b7d2e963df2a04",
-  "days": 82
+  "days": 83
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "RBC - 2026 The Great Northern Advisor Shoot",
    "id": "3a6421efc766815baf3dd4bb20a726ac",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "review",
@@ -34,7 +34,7 @@
    "what": "is reviewing",
    "task": "Cascade CBX - 2026 Andrew Fisher Spot",
    "id": "3ce421efc766804a93b7d2e963df2a04",
-   "ago": "1d"
+   "ago": "2d"
   }
  ],
  "nextShoot": {
