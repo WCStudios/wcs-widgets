@@ -1,17 +1,25 @@
 {
- "updated": "2026-12-03T06:02:56.445Z",
+ "updated": "2026-12-03T06:07:57.313Z",
  "source": "worker",
  "tasks": {
-  "open": 27,
-  "inPost": 11,
-  "overdue": 6
+  "open": 26,
+  "inPost": 10,
+  "overdue": 5
  },
  "mostOverdue": {
-  "name": "Cascade CBX - 2026 Andrew Fisher Spot",
-  "id": "3ce421efc766804a93b7d2e963df2a04",
-  "days": 83
+  "name": "MN Hockey - 2026 Learn to Skate Event",
+  "id": "406421efc76681d28478dd41798c77b2",
+  "days": 24
  },
  "pings": [
+  {
+   "kind": "review",
+   "who": "Walser Automotive",
+   "what": "is reviewing",
+   "task": "Walser - 2026 Burnsville Subaru Dealership Update",
+   "id": "413421efc76681c8ba22db254fff56d1",
+   "ago": "today"
+  },
   {
    "kind": "review",
    "who": "Pulltab Sports",
@@ -26,14 +34,6 @@
    "what": "delivered",
    "task": "RBC - 2026 The Great Northern Advisor Shoot",
    "id": "3a6421efc766815baf3dd4bb20a726ac",
-   "ago": "2d"
-  },
-  {
-   "kind": "review",
-   "who": "Cascade CBX Sport",
-   "what": "is reviewing",
-   "task": "Cascade CBX - 2026 Andrew Fisher Spot",
-   "id": "3ce421efc766804a93b7d2e963df2a04",
    "ago": "2d"
   }
  ],
