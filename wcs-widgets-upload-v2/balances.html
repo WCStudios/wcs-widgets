@@ -169,7 +169,9 @@ function card(g){
         + '<div class="sub">' + (bits.length ? bits.join(' · ') : (g.invest && !g.cash ? 'Invested' : 'Available now')) + '</div>';
     }
     const kinds = '';
-    const logo = '<div class="logo">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="" onerror="this.outerHTML=\'<i>' + esc(initial(g.inst)) + '</i>\'">' : '<i>' + esc(initial(g.inst)) + '</i>') + '</div>';
+    // Plaid has a logo for most banks; where it only knows the brand colour, the initial wears it.
+    const tint = g.color && /^#[0-9a-f]{6}$/i.test(g.color) ? ' style="background:' + g.color + ';color:#fff"' : '';
+    const logo = '<div class="logo">' + (g.logo ? '<img src="' + esc(g.logo) + '" alt="" onerror="this.outerHTML=\'<i' + tint.replace(/"/g, "&quot;") + '>' + esc(initial(g.inst)) + '</i>\'">' : '<i' + tint + '>' + esc(initial(g.inst)) + '</i>') + '</div>';
     return '<button class="bank' + (creditOnly ? ' credit' : '') + (g.stale ? ' stale' : '') + '" data-inst="' + esc(g.inst) + '" title="Accounts and recent activity">'
       + logo + '<div class="body">' + head + body + kinds + '</div></button>';
 }
