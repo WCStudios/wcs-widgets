@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-03T06:07:57.313Z",
+ "updated": "2026-12-03T19:57:13.180Z",
  "source": "worker",
  "tasks": {
-  "open": 26,
-  "inPost": 10,
-  "overdue": 5
+  "open": 25,
+  "inPost": 8,
+  "overdue": 4
  },
  "mostOverdue": {
   "name": "MN Hockey - 2026 Learn to Skate Event",
@@ -13,9 +13,9 @@
  },
  "pings": [
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Walser Automotive",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "Walser - 2026 Burnsville Subaru Dealership Update",
    "id": "413421efc76681c8ba22db254fff56d1",
    "ago": "today"
