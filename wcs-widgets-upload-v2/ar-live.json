@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:30:47.819Z",
+ "updated": "2026-12-05T19:04:58.568Z",
  "source": "worker",
  "nextNumber": "196",
  "ar": [
@@ -30,7 +30,7 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 22,
+   "daysOverdue": 25,
    "bucket": "1-30 days",
    "notionUrl": "https://app.notion.com/416421efc76681f3aa9ee8d276d9e656",
    "pdfUrl": null,
@@ -70,7 +70,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 57,
+   "daysOverdue": 60,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766813989efdc1968670f48",
    "pdfUrl": null,
@@ -103,7 +103,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 57,
+   "daysOverdue": 60,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766814c8056c09d5810c389",
    "pdfUrl": null,
@@ -136,7 +136,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 57,
+   "daysOverdue": 60,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc7668145a909e510f5e64aae",
    "pdfUrl": null,
@@ -169,7 +169,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 57,
+   "daysOverdue": 60,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc76681a58e22edb82ba44070",
    "pdfUrl": null,
@@ -202,7 +202,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 57,
+   "daysOverdue": 60,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811fbfd2d24dec51ff21",
    "pdfUrl": null,
@@ -235,42 +235,9 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 22,
+   "daysOverdue": 25,
    "bucket": "1-30 days",
    "notionUrl": "https://app.notion.com/405421efc76681bc8a38c37d88466275",
-   "pdfUrl": null,
-   "pdfSource": "live"
-  },
-  {
-   "notionPageId": "3e2421ef-c766-8119-98b1-e4b23a86c3c7",
-   "name": "Pulltab Sports - Invoice 186 - HF Golf Tourney Recap",
-   "client": "Pulltab Sports",
-   "project": "HF Golf Tourney Recap",
-   "terms": "Net 15",
-   "items": [
-    {
-     "description": "Production day — full day",
-     "detail": "On-site capture, crew and camera package.",
-     "qty": 1,
-     "unit": "day",
-     "rate": 1500
-    },
-    {
-     "description": "Editing and post production",
-     "detail": "- Editing of tourney recap",
-     "qty": 5,
-     "unit": "hr",
-     "rate": 100
-    }
-   ],
-   "threaded": true,
-   "amount": 2000,
-   "status": "Sent",
-   "invoiceDate": "2026-09-21",
-   "dueDate": "2026-10-06",
-   "daysOverdue": 57,
-   "bucket": "31-60 days",
-   "notionUrl": "https://app.notion.com/3e2421efc766811998b1e4b23a86c3c7",
    "pdfUrl": null,
    "pdfSource": "live"
   }
@@ -751,7 +718,7 @@
    "contact": "Jay Witta",
    "email": "jay@tripinecreative.com",
    "contacts": [],
-   "type": "Retainer",
+   "type": "One-Off",
    "website": "",
    "retainer": 4750
   },
@@ -846,7 +813,7 @@
  "arAging": [
   {
    "bucket": "31-60 days",
-   "amount": 17750
+   "amount": 15750
   },
   {
    "bucket": "1-30 days",
@@ -856,15 +823,15 @@
  "arByClient": [
   {
    "client": "Pulltab Sports",
-   "amount": 25000
+   "amount": 23000
   }
  ],
  "summary": {
-  "arTotal": 25000,
-  "arSent": 25000,
+  "arTotal": 23000,
+  "arSent": 23000,
   "arDraft": 0,
-  "arOverdue": 25000,
-  "arCount": 8,
+  "arOverdue": 23000,
+  "arCount": 7,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
