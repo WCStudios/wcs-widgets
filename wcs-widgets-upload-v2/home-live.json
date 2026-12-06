@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:09:47.564Z",
+ "updated": "2026-12-06T06:01:22.312Z",
  "source": "worker",
  "tasks": {
   "open": 25,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "MN Hockey - 2026 Learn to Skate Event",
   "id": "406421efc76681d28478dd41798c77b2",
-  "days": 26
+  "days": 27
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "delivered",
    "task": "Walser - 2026 Burnsville Subaru Dealership Update",
    "id": "413421efc76681c8ba22db254fff56d1",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "4d"
+   "ago": "5d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "RBC - 2026 The Great Northern Advisor Shoot",
    "id": "3a6421efc766815baf3dd4bb20a726ac",
-   "ago": "4d"
+   "ago": "5d"
   }
  ],
  "nextShoot": {
-  "name": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
-  "id": "413421efc766817084f7cb016061196c",
-  "date": "2026-12-05",
+  "name": "Walser - 2026 Freeway Ford Dealership Video",
+  "id": "417421efc76681628a50cc9f3e5723aa",
+  "date": "2026-12-08",
   "time": "10:00 AM"
  }
 }
