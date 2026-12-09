@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:31:15.204Z",
+ "updated": "2026-12-09T06:02:27.931Z",
  "source": "worker",
  "tasks": {
   "open": 31,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "MN Hockey - 2026 Learn to Skate Event",
   "id": "406421efc76681d28478dd41798c77b2",
-  "days": 29
+  "days": 30
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "MN Hockey - 2026 HP Program Overview",
    "id": "f32114c79e964d85ba4ff27ae8876a57",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "Walser - 2026 Burnsville Subaru Dealership Update",
    "id": "413421efc76681c8ba22db254fff56d1",
-   "ago": "5d"
+   "ago": "6d"
   }
  ],
  "nextShoot": {
-  "name": "Walser - 2026 Freeway Ford Dealership Video",
-  "id": "417421efc76681628a50cc9f3e5723aa",
-  "date": "2026-12-08",
-  "time": "10:00 AM"
+  "name": "TA S4 - Lakeville Interviews",
+  "id": "430421efc7668100b8dbe838a7cafad6",
+  "date": "2026-12-09",
+  "time": "4:00 PM"
  }
 }
