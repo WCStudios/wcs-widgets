@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T15:13:53.244Z",
+ "updated": "2026-12-10T06:01:13.104Z",
  "source": "worker",
  "tasks": {
   "open": 32,
   "inPost": 11,
-  "overdue": 4
+  "overdue": 5
  },
  "mostOverdue": {
   "name": "MN Hockey - 2026 Learn to Skate Event",
   "id": "406421efc76681d28478dd41798c77b2",
-  "days": 30
+  "days": 31
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 HP Program Overview",
    "id": "f32114c79e964d85ba4ff27ae8876a57",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "Walser - 2026 Burnsville Subaru Dealership Update",
    "id": "413421efc76681c8ba22db254fff56d1",
-   "ago": "6d"
+   "ago": "7d"
   }
  ],
  "nextShoot": {
-  "name": "TA S4 - Lakeville Interviews",
-  "id": "430421efc7668100b8dbe838a7cafad6",
-  "date": "2026-12-09",
+  "name": "Pucks & Rec - North Commons Interviews",
+  "id": "431421efc7668110887adac2748bcfa5",
+  "date": "2026-12-10",
   "time": "3:00 PM"
  }
 }
