@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-10T17:13:10.818Z",
+ "updated": "2026-12-10T17:48:16.275Z",
  "source": "worker",
  "tasks": {
-  "open": 31,
-  "inPost": 11,
-  "overdue": 5
+  "open": 29,
+  "inPost": 9,
+  "overdue": 3
  },
  "mostOverdue": {
-  "name": "MN Hockey - 2026 Learn to Skate Event",
-  "id": "406421efc76681d28478dd41798c77b2",
-  "days": 31
+  "name": "Walser - 2026 Day in the Life (Series)",
+  "id": "355421efc76680d3a344dc621344266f",
+  "days": 27
  },
  "pings": [
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Pulltab Sports",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
    "ago": "today"
   },
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Minnesota Hockey",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
    "ago": "3d"
