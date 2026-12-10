@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:02:48.106Z",
+ "updated": "2026-12-10T17:13:10.818Z",
  "source": "worker",
  "tasks": {
   "open": 31,
@@ -12,6 +12,14 @@
   "days": 31
  },
  "pings": [
+  {
+   "kind": "review",
+   "who": "Pulltab Sports",
+   "what": "is reviewing",
+   "task": "RBC - 2026 RBC Echleon Brand Film",
+   "id": "3b9421efc766819b9bbed20261528a12",
+   "ago": "today"
+  },
   {
    "kind": "review",
    "who": "Minnesota Hockey",
@@ -27,14 +35,6 @@
    "task": "MN Hockey - 2026 HP Program Overview",
    "id": "f32114c79e964d85ba4ff27ae8876a57",
    "ago": "3d"
-  },
-  {
-   "kind": "del",
-   "who": "Walser Automotive",
-   "what": "delivered",
-   "task": "Walser - 2026 Burnsville Subaru Dealership Update",
-   "id": "413421efc76681c8ba22db254fff56d1",
-   "ago": "7d"
   }
  ],
  "nextShoot": {
