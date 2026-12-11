@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:48:16.275Z",
+ "updated": "2026-12-11T06:00:29.073Z",
  "source": "worker",
  "tasks": {
   "open": 29,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 27
+  "days": 28
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "delivered",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "today"
+   "ago": "1d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "3d"
+   "ago": "4d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 HP Program Overview",
    "id": "f32114c79e964d85ba4ff27ae8876a57",
-   "ago": "3d"
+   "ago": "4d"
   }
  ],
  "nextShoot": {
-  "name": "Pucks & Rec - North Commons Interviews",
-  "id": "431421efc7668110887adac2748bcfa5",
-  "date": "2026-12-10",
-  "time": "3:00 PM"
+  "name": "MN Hockey - 2026 Jesse P. Tourney",
+  "id": "3cf421efc76680deb05fe89742640e51",
+  "date": "2026-12-11",
+  "time": null
  }
 }
