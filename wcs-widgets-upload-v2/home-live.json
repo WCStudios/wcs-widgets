@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:00:29.073Z",
+ "updated": "2026-12-11T17:32:58.317Z",
  "source": "worker",
  "tasks": {
   "open": 29,
@@ -12,6 +12,14 @@
   "days": 28
  },
  "pings": [
+  {
+   "kind": "review",
+   "who": "Walser Automotive",
+   "what": "is reviewing",
+   "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
+   "id": "413421efc766817084f7cb016061196c",
+   "ago": "today"
+  },
   {
    "kind": "del",
    "who": "Pulltab Sports",
@@ -26,14 +34,6 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "4d"
-  },
-  {
-   "kind": "del",
-   "who": "Minnesota Hockey",
-   "what": "delivered",
-   "task": "MN Hockey - 2026 HP Program Overview",
-   "id": "f32114c79e964d85ba4ff27ae8876a57",
    "ago": "4d"
   }
  ],
