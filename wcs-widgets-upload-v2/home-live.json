@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-11T20:08:19.430Z",
+ "updated": "2026-12-11T20:13:19.330Z",
  "source": "worker",
  "tasks": {
-  "open": 27,
-  "inPost": 9,
-  "overdue": 2
+  "open": 28,
+  "inPost": 10,
+  "overdue": 3
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
@@ -13,9 +13,9 @@
  },
  "pings": [
   {
-   "kind": "del",
+   "kind": "review",
    "who": "Walser Automotive",
-   "what": "delivered",
+   "what": "is reviewing",
    "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
    "id": "413421efc766817084f7cb016061196c",
    "ago": "today"
