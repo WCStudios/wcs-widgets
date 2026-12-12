@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11T21:43:32.258Z",
+ "updated": "2026-12-12T06:00:27.116Z",
  "source": "worker",
  "tasks": {
   "open": 27,
   "inPost": 8,
-  "overdue": 2
+  "overdue": 3
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 28
+  "days": 29
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "delivered",
    "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
    "id": "413421efc766817084f7cb016061196c",
-   "ago": "today"
+   "ago": "1d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "del",
@@ -34,7 +34,7 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "4d"
+   "ago": "5d"
   }
  ],
  "nextShoot": {
