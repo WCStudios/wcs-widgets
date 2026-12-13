@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T15:08:37.957Z",
+ "updated": "2026-12-13T00:10:06.566Z",
  "source": "worker",
  "tasks": {
   "open": 27,
@@ -40,7 +40,7 @@
  "nextShoot": {
   "name": "MN Hockey - 2026 Jesse P. Tourney",
   "id": "3cf421efc76680deb05fe89742640e51",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "time": null
  }
 }
