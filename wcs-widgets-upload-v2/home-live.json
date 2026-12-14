@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:01:14.004Z",
+ "updated": "2026-12-14T06:00:23.445Z",
  "source": "worker",
  "tasks": {
   "open": 27,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 30
+  "days": 31
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "delivered",
    "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
    "id": "413421efc766817084f7cb016061196c",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "RBC - 2026 RBC Echleon Brand Film",
    "id": "3b9421efc766819b9bbed20261528a12",
-   "ago": "3d"
+   "ago": "4d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "MN Hockey - 2026 Learn to Skate Event",
    "id": "406421efc76681d28478dd41798c77b2",
-   "ago": "6d"
+   "ago": "7d"
   }
  ],
  "nextShoot": {
-  "name": "MN Hockey - 2026 Jesse P. Tourney",
-  "id": "3cf421efc76680deb05fe89742640e51",
-  "date": "2026-12-13",
-  "time": null
+  "name": "TC - 2026 Leadership Dinner Interviews (Boketto)",
+  "id": "417421efc7668145a5bed548ff68cd3a",
+  "date": "2026-12-15",
+  "time": "5:00 PM"
  }
 }
