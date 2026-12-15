@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15T05:40:11.360Z",
+ "updated": "2026-12-15T06:00:15.254Z",
  "source": "worker",
  "tasks": {
   "open": 28,
   "inPost": 10,
-  "overdue": 3
+  "overdue": 4
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 31
+  "days": 32
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "today"
+   "ago": "1d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
-   "ago": "today"
+   "ago": "1d"
   },
   {
    "kind": "del",
@@ -34,7 +34,7 @@
    "what": "delivered",
    "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
    "id": "413421efc766817084f7cb016061196c",
-   "ago": "3d"
+   "ago": "4d"
   }
  ],
  "nextShoot": {
