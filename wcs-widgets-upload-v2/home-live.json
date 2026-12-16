@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:00:15.254Z",
+ "updated": "2026-12-16T05:40:12.639Z",
  "source": "worker",
  "tasks": {
   "open": 28,
@@ -12,6 +12,14 @@
   "days": 32
  },
  "pings": [
+  {
+   "kind": "review",
+   "who": "Pulltab Sports",
+   "what": "is reviewing",
+   "task": "USHL - 26/27 USHL Anthem Video",
+   "id": "420421efc76680b3a1a9c4a8dc4a8a54",
+   "ago": "today"
+  },
   {
    "kind": "review",
    "who": "Minnesota Wild",
@@ -27,14 +35,6 @@
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
    "ago": "1d"
-  },
-  {
-   "kind": "del",
-   "who": "Walser Automotive",
-   "what": "delivered",
-   "task": "Walser - 2026 Santa Paws Event (Subaru Burnsville)",
-   "id": "413421efc766817084f7cb016061196c",
-   "ago": "4d"
   }
  ],
  "nextShoot": {
