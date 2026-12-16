@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T15:02:07.466Z",
+ "updated": "2026-12-16T18:08:33.047Z",
  "source": "worker",
  "tasks": {
-  "open": 28,
+  "open": 29,
   "inPost": 11,
   "overdue": 4
  },
@@ -38,9 +38,9 @@
   }
  ],
  "nextShoot": {
-  "name": "TC - 2026 Holiday Party",
-  "id": "3e2421efc76681a9975bd4ed0acdd320",
-  "date": "2026-12-17",
-  "time": "3:00 PM"
+  "name": "TA S4 - Mannon McMahon Pickup (Tria Rink)",
+  "id": "438421efc766816c8b29e7692dbf8f6e",
+  "date": "2026-12-16",
+  "time": "After Vancouver's 2:20 PM practice"
  }
 }
