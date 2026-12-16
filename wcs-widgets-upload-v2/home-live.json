@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:40:12.639Z",
+ "updated": "2026-12-16T06:00:14.150Z",
  "source": "worker",
  "tasks": {
   "open": 28,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 32
+  "days": 33
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "USHL - 26/27 USHL Anthem Video",
    "id": "420421efc76680b3a1a9c4a8dc4a8a54",
-   "ago": "today"
+   "ago": "1d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "review",
@@ -34,13 +34,13 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
-   "ago": "1d"
+   "ago": "2d"
   }
  ],
  "nextShoot": {
-  "name": "TC - 2026 Leadership Dinner Interviews (Boketto)",
-  "id": "417421efc7668145a5bed548ff68cd3a",
-  "date": "2026-12-15",
-  "time": "5:00 PM"
+  "name": "TC - 2026 Holiday Party",
+  "id": "3e2421efc76681a9975bd4ed0acdd320",
+  "date": "2026-12-17",
+  "time": "3:00 PM"
  }
 }
