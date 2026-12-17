@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:08:33.047Z",
+ "updated": "2026-12-17T06:01:25.290Z",
  "source": "worker",
  "tasks": {
   "open": 29,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 33
+  "days": 34
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "USHL - 26/27 USHL Anthem Video",
    "id": "420421efc76680b3a1a9c4a8dc4a8a54",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "review",
@@ -34,13 +34,13 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
-   "ago": "2d"
+   "ago": "3d"
   }
  ],
  "nextShoot": {
-  "name": "TA S4 - Mannon McMahon Pickup (Tria Rink)",
-  "id": "438421efc766816c8b29e7692dbf8f6e",
-  "date": "2026-12-16",
-  "time": "After Vancouver's 2:20 PM practice"
+  "name": "TC - 2026 Holiday Party",
+  "id": "3e2421efc76681a9975bd4ed0acdd320",
+  "date": "2026-12-17",
+  "time": "3:00 PM"
  }
 }
