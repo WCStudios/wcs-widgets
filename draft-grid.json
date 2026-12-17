@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T04:25:12.521Z",
+ "updatedAt": "2026-12-17T23:45:07.044Z",
  "items": [
   {
    "pageId": "39a421ef-c766-8026-add2-fbd3b06eee60",
@@ -10,7 +10,7 @@
    "scheduleDate": null,
    "kind": "grid",
    "tiles": [
-    "https://wcstudios.github.io/wcs-widgets/grid-tiles/0i695cs.jpg",
+    "",
     "https://wcstudios.github.io/wcs-widgets/grid-tiles/0sy0acz.jpg",
     "https://wcstudios.github.io/wcs-widgets/grid-tiles/0c38gwb.jpg"
    ]
