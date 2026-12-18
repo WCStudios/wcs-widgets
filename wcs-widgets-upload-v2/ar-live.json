@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T14:01:48.991Z",
+ "updated": "2026-12-18T19:05:42.724Z",
  "source": "worker",
- "nextNumber": "197",
+ "nextNumber": "198",
  "ar": [
   {
    "notionPageId": "416421ef-c766-81f3-aa9e-e8d276d9e656",
@@ -30,7 +30,7 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 35,
+   "daysOverdue": 38,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/416421efc76681f3aa9ee8d276d9e656",
    "pdfUrl": null,
@@ -70,7 +70,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 70,
+   "daysOverdue": 73,
    "bucket": "61-90 days",
    "notionUrl": "https://app.notion.com/3e2421efc766813989efdc1968670f48",
    "pdfUrl": null,
@@ -103,7 +103,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 70,
+   "daysOverdue": 73,
    "bucket": "61-90 days",
    "notionUrl": "https://app.notion.com/3e2421efc766814c8056c09d5810c389",
    "pdfUrl": null,
@@ -136,7 +136,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 70,
+   "daysOverdue": 73,
    "bucket": "61-90 days",
    "notionUrl": "https://app.notion.com/3e2421efc76681a58e22edb82ba44070",
    "pdfUrl": null,
@@ -169,7 +169,7 @@
    "status": "Sent",
    "invoiceDate": "2026-09-21",
    "dueDate": "2026-10-06",
-   "daysOverdue": 70,
+   "daysOverdue": 73,
    "bucket": "61-90 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811fbfd2d24dec51ff21",
    "pdfUrl": null,
@@ -228,9 +228,35 @@
    "status": "Sent",
    "invoiceDate": "2026-10-26",
    "dueDate": "2026-11-10",
-   "daysOverdue": 35,
+   "daysOverdue": 38,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/405421efc76681bc8a38c37d88466275",
+   "pdfUrl": null,
+   "pdfSource": "live"
+  },
+  {
+   "notionPageId": "43a421ef-c766-81ad-a915-ed18a605ccab",
+   "name": "Pulltab Sports - Invoice 0197 - 2026 SIF Gala Video",
+   "client": "Pulltab Sports",
+   "project": "2026 SIF Gala Video",
+   "terms": "Net 15",
+   "items": [
+    {
+     "description": "Editing and post production",
+     "detail": "Post production of the 2026 SIF Gala Event video",
+     "qty": 12,
+     "unit": "hr",
+     "rate": 125
+    }
+   ],
+   "threaded": true,
+   "amount": 1500,
+   "status": "Sent",
+   "invoiceDate": "2026-12-18",
+   "dueDate": "2027-01-02",
+   "daysOverdue": 0,
+   "bucket": "Not yet due",
+   "notionUrl": "https://app.notion.com/43a421efc76681ada915ed18a605ccab",
    "pdfUrl": null,
    "pdfSource": "live"
   }
@@ -814,13 +840,13 @@
   },
   {
    "bucket": "Not yet due",
-   "amount": 2375
+   "amount": 3875
   }
  ],
  "arByClient": [
   {
    "client": "Pulltab Sports",
-   "amount": 20250
+   "amount": 21750
   },
   {
    "client": "Tripine Creative",
@@ -828,11 +854,11 @@
   }
  ],
  "summary": {
-  "arTotal": 22625,
-  "arSent": 22625,
+  "arTotal": 24125,
+  "arSent": 24125,
   "arDraft": 0,
   "arOverdue": 20250,
-  "arCount": 7,
+  "arCount": 8,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
