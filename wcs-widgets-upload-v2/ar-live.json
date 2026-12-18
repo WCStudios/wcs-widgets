@@ -1,8 +1,34 @@
 {
- "updated": "2026-12-18T19:07:52.928Z",
+ "updated": "2026-12-18T19:08:29.872Z",
  "source": "worker",
- "nextNumber": "199",
+ "nextNumber": "200",
  "ar": [
+  {
+   "notionPageId": "43a421ef-c766-813a-922b-d5868a4b24a2",
+   "name": "Pulltab Sports - Invoice 0199 - Pucks & Rec - Minnesota Wild",
+   "client": "Pulltab Sports",
+   "project": "Pucks & Rec - Minnesota Wild",
+   "terms": "Net 15",
+   "items": [
+    {
+     "description": "Pucks & Rec Doc - Part 2",
+     "detail": "Production and post production of the Pucks & Rec Documentary, produced for the Minnesota Wild across Nov, Dec & Jan. ",
+     "qty": 1,
+     "unit": "mo",
+     "rate": 5000
+    }
+   ],
+   "threaded": true,
+   "amount": 5000,
+   "status": "Sent",
+   "invoiceDate": "2026-12-18",
+   "dueDate": "2027-01-02",
+   "daysOverdue": 0,
+   "bucket": "Not yet due",
+   "notionUrl": "https://app.notion.com/43a421efc766813a922bd5868a4b24a2",
+   "pdfUrl": null,
+   "pdfSource": "live"
+  },
   {
    "notionPageId": "43a421ef-c766-81ef-979e-c3bc335f524d",
    "name": "Pulltab Sports - Invoice 0198 - Pucks & Rec - Minnesota Wild",
@@ -835,26 +861,26 @@
    "amount": 13000
   },
   {
-   "bucket": "31-60 days",
-   "amount": 7250
+   "bucket": "Not yet due",
+   "amount": 11500
   },
   {
-   "bucket": "Not yet due",
-   "amount": 6500
+   "bucket": "31-60 days",
+   "amount": 7250
   }
  ],
  "arByClient": [
   {
    "client": "Pulltab Sports",
-   "amount": 26750
+   "amount": 31750
   }
  ],
  "summary": {
-  "arTotal": 26750,
-  "arSent": 26750,
+  "arTotal": 31750,
+  "arSent": 31750,
   "arDraft": 0,
   "arOverdue": 20250,
-  "arCount": 8,
+  "arCount": 9,
   "arDraftCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
