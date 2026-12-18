@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:04:14.046Z",
+ "updated": "2026-12-18T06:03:33.457Z",
  "source": "worker",
  "tasks": {
   "open": 28,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 34
+  "days": 35
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "USHL - 26/27 USHL Anthem Video",
    "id": "420421efc76680b3a1a9c4a8dc4a8a54",
-   "ago": "2d"
+   "ago": "3d"
   },
   {
    "kind": "review",
@@ -26,7 +26,7 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "3d"
+   "ago": "4d"
   },
   {
    "kind": "review",
@@ -34,13 +34,13 @@
    "what": "is reviewing",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
-   "ago": "3d"
+   "ago": "4d"
   }
  ],
  "nextShoot": {
-  "name": "TC - 2026 Holiday Party",
-  "id": "3e2421efc76681a9975bd4ed0acdd320",
-  "date": "2026-12-17",
-  "time": "3:00 PM"
+  "name": "TA S4 - Northfield Interviews (Hasse Ryt-Way Arena)",
+  "id": "430421efc766818bb7b4d87447e07fe8",
+  "date": "2026-12-20",
+  "time": "9:00 AM"
  }
 }
