@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-18T15:06:52.051Z",
+ "updated": "2026-12-18T17:37:55.628Z",
  "source": "worker",
  "tasks": {
-  "open": 28,
-  "inPost": 12,
-  "overdue": 4
+  "open": 27,
+  "inPost": 11,
+  "overdue": 3
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
@@ -21,9 +21,9 @@
    "ago": "3d"
   },
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Minnesota Wild",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
    "ago": "4d"
