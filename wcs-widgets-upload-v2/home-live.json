@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-21T15:01:53.652Z",
+ "updated": "2026-12-21T18:49:01.320Z",
  "source": "worker",
  "tasks": {
-  "open": 26,
-  "inPost": 11,
-  "overdue": 4
+  "open": 25,
+  "inPost": 10,
+  "overdue": 3
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
@@ -29,9 +29,9 @@
    "ago": "7d"
   },
   {
-   "kind": "review",
+   "kind": "del",
    "who": "Minnesota Wild",
-   "what": "is reviewing",
+   "what": "delivered",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
    "ago": "7d"
