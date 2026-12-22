@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-21T18:49:01.320Z",
+ "updated": "2026-12-22T06:01:29.237Z",
  "source": "worker",
  "tasks": {
   "open": 25,
   "inPost": 10,
-  "overdue": 3
+  "overdue": 4
  },
  "mostOverdue": {
   "name": "Walser - 2026 Day in the Life (Series)",
   "id": "355421efc76680d3a344dc621344266f",
-  "days": 38
+  "days": 39
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "USHL - 26/27 USHL Anthem Video",
    "id": "420421efc76680b3a1a9c4a8dc4a8a54",
-   "ago": "6d"
+   "ago": "7d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "7d"
+   "ago": "8d"
   },
   {
    "kind": "del",
@@ -34,7 +34,7 @@
    "what": "delivered",
    "task": "MN Wild - 2026 Service First Winners Video",
    "id": "413421efc76681bb8c6be2a8784765ed",
-   "ago": "7d"
+   "ago": "8d"
   }
  ],
  "nextShoot": {
