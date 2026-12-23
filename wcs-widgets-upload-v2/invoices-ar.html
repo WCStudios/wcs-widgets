@@ -54,6 +54,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;co
 .row{display:flex;align-items:center;gap:12px;padding:11px 11px 11px 12px;border-radius:8px;
  background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;cursor:pointer}
 .row:hover{border-color:var(--faint)}
+.row[draggable=true]{cursor:grab}.row.dragging{opacity:.35}
+.row.drop-above{box-shadow:0 -2px 0 0 #e8622c}.row.drop-below{box-shadow:0 2px 0 0 #e8622c}
 .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
 .row.is-over::before{background:var(--over)}
 .row.is-paid::before{background:var(--paid)}
@@ -249,13 +251,27 @@ function render(D){
     b.classList.toggle("on", b.dataset.v === view);
     b.setAttribute("aria-selected", b.dataset.v === view ? "true" : "false");
   });
-  const ar = all.filter(x => view === "all" || kindOf(x) === view).slice().sort((a, b) => {
+  /* Rows dragged into place keep that place: the worker saves it on the Notion
+     row (Order) and this browser remembers it at once. A row that has never
+     been placed, such as a brand new invoice, sits above the placed ones. */
+  const natural = (a, b) => {
     const na = invNo(a), nb = invNo(b);
     if(na !== null && nb !== null) return nb - na;
     if(na !== null) return -1;
     if(nb !== null) return 1;
     return String(b.invoiceDate || "").localeCompare(String(a.invoiceDate || ""));
-  });
+  };
+  const local = localOrder();
+  const ordOf = x => { const k = keyOf(x); return (k in local) ? local[k] : (typeof x.order === "number" ? x.order : null); };
+  const placed = (a, b) => {
+    const oa = ordOf(a), ob = ordOf(b);
+    if(oa !== null && ob !== null && oa !== ob) return oa - ob;
+    if(oa === null && ob !== null) return -1;
+    if(oa !== null && ob === null) return 1;
+    return natural(a, b);
+  };
+  allSorted = all.slice().sort(placed);
+  const ar = all.filter(x => view === "all" || kindOf(x) === view).slice().sort(placed);
 
   /* Four states, no day counts: Draft until it's been sent, Due once it is,
      Overdue past its terms date, Paid when settled. Each ships with a written
@@ -302,7 +318,7 @@ function render(D){
     const label = ret
       ? ((num ? "Invoice " + num : esc(i.name || "")) + (i.period ? " \u00b7 " + esc(i.period) : ""))
       : esc(String(i.name || "").replace(i.client + " - ", ""));
-    return '<div class="row is-' + m.st.key + (ret ? " is-retainer" : "") + '" data-i="' + x + '" title="'
+    return '<div class="row is-' + m.st.key + (ret ? " is-retainer" : "") + '" draggable="true" data-i="' + x + '" title="'
       + (i.pdfUrl ? "Open the invoice PDF" : "Open the Notion record") + '">'
       + '<div class="r-id"><div class="r-cl"><span class="nm">' + esc(i.client) + '</span>'
       +   (ret && view !== "retainer" ? '<span class="tag">Retainer</span>' : '') + '</div>'
@@ -321,6 +337,28 @@ function render(D){
   /* One click opens the PDF, two reopen the invoice in the builder. The single
      click is held briefly so the second can cancel it - otherwise every edit
      would flash the document viewer on its way. */
+  /* Drag a row to move it. The whole list is renumbered so the order survives
+     new invoices arriving and reads the same on every device. */
+  rows.querySelectorAll(".row").forEach(el => {
+    el.addEventListener("dragstart", e => { dragFrom = +el.dataset.i; el.classList.add("dragging"); try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "row"); } catch(_){} });
+    el.addEventListener("dragend", () => { dragFrom = null; rows.querySelectorAll(".row").forEach(r => r.classList.remove("dragging", "drop-above", "drop-below")); });
+    el.addEventListener("dragover", e => {
+      if(dragFrom === null) return; e.preventDefault();
+      const b = el.getBoundingClientRect(), below = e.clientY > b.top + b.height / 2;
+      rows.querySelectorAll(".row").forEach(r => r.classList.remove("drop-above", "drop-below"));
+      el.classList.add(below ? "drop-below" : "drop-above");
+    });
+    el.addEventListener("drop", e => {
+      if(dragFrom === null) return; e.preventDefault();
+      const b = el.getBoundingClientRect(), below = e.clientY > b.top + b.height / 2;
+      let to = +el.dataset.i + (below ? 1 : 0);
+      const from = dragFrom; dragFrom = null;
+      if(to === from || to === from + 1) { render(shown); return; }
+      const next = ar.slice(); const [moved] = next.splice(from, 1); next.splice(to > from ? to - 1 : to, 0, moved);
+      saveOrder(next, ar);
+    });
+  });
+
   rows.querySelectorAll(".row").forEach(el => {
     let timer = null;
     el.addEventListener("click", e => {
@@ -790,6 +828,30 @@ function announce(kind, invoice){
 }
 
 /* Small transient message in the subtitle line. */
+/* ---- manual order ---- */
+const ORDER = "wcsArOrder.v1";
+let dragFrom = null, allSorted = [];
+const keyOf = x => x.notionPageId || x.name || "";
+function localOrder(){
+  try { const o = JSON.parse(localStorage.getItem(ORDER) || "{}"); return (o && o.map) || {}; } catch(e){ return {}; }
+}
+/* `next` is the new order of the rows on screen; rows hidden by the current
+   filter keep their slots. */
+function saveOrder(next, wasShown){
+  const shownKeys = new Set(wasShown.map(keyOf));
+  let n = 0;
+  const full = allSorted.map(x => shownKeys.has(keyOf(x)) ? next[n++] : x);
+  const map = {}; full.forEach((x, i) => { map[keyOf(x)] = i + 1; });
+  try { localStorage.setItem(ORDER, JSON.stringify({ at: Date.now(), map })); } catch(e){}
+  render(shown);
+  const ids = full.map(x => x.notionPageId).filter(Boolean);
+  const c = conn();
+  if(!c.url || !c.key){ flash("Order saved on this device. Connect the worker in the builder to save it everywhere"); return; }
+  fetch(c.url, { method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"},
+    body: JSON.stringify({ key: c.key, action: "reorder", payload: { ids } }) })
+    .then(() => flash("Order saved"), () => flash("Order saved on this device only. Couldn't reach the worker"));
+}
+
 function flash(text){
   const el = document.getElementById("sub");
   const was = el.textContent;
