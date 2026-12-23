@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:07:19.788Z",
+ "updated": "2026-12-23T19:16:51.224Z",
  "source": "worker",
  "nextNumber": "202",
  "ar": [
@@ -8,6 +8,8 @@
    "name": "Pulltab Sports - Invoice 0200 - Pucks & Rec - Minnesota Wild",
    "client": "Pulltab Sports",
    "project": "Pucks & Rec - Minnesota Wild",
+   "kind": "project",
+   "period": null,
    "terms": "Net 45",
    "items": [
     {
@@ -34,6 +36,8 @@
    "name": "Pulltab Sports - Invoice 0199 - Pucks & Rec - Minnesota Wild",
    "client": "Pulltab Sports",
    "project": "Pucks & Rec - Minnesota Wild",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -60,6 +64,8 @@
    "name": "Pulltab Sports - Invoice 0198 - Pucks & Rec - Minnesota Wild",
    "client": "Pulltab Sports",
    "project": "Pucks & Rec - Minnesota Wild",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -86,6 +92,8 @@
    "name": "Pulltab Sports - Invoice 194 - MN Wild - Wild Anywhere + No Fees Commercials",
    "client": "Pulltab Sports",
    "project": "MN Wild - Wild Anywhere + No Fees Commercials",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -119,6 +127,8 @@
    "name": "Pulltab Sports - Invoice 190 - MN Wild - Wild+ & Wall Of St.Paul",
    "client": "Pulltab Sports",
    "project": "MN Wild - Wild+ & Wall Of St.Paul",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -159,6 +169,8 @@
    "name": "Pulltab Sports - Invoice 189 - RBC Echelon Event + Int.",
    "client": "Pulltab Sports",
    "project": "RBC Echelon Event + Int.",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -192,6 +204,8 @@
    "name": "Pulltab Sports - Invoice 188 - RBC Great Northern Advisors",
    "client": "Pulltab Sports",
    "project": "RBC Great Northern Advisors",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -225,6 +239,8 @@
    "name": "Pulltab Sports - Invoice 185 - Cascade CBX Henderson Resort",
    "client": "Pulltab Sports",
    "project": "Cascade CBX Henderson Resort",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -258,6 +274,8 @@
    "name": "Pulltab Sports - Invoice 192 - USHL Showcase Coverage",
    "client": "Pulltab Sports",
    "project": "USHL Showcase Coverage",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -291,6 +309,8 @@
    "name": "Minnesota Wild - Invoice 0201 - Service First Winners Video - Minnesota Wild",
    "client": "Minnesota Wild",
    "project": "Service First Winners Video - Minnesota Wild",
+   "kind": "project",
+   "period": null,
    "terms": "Net 45",
    "items": [
     {
@@ -324,6 +344,8 @@
    "name": "Pulltab Sports - Invoice 0197 - 2026 SIF Gala Video",
    "client": "Pulltab Sports",
    "project": "2026 SIF Gala Video",
+   "kind": "project",
+   "period": null,
    "terms": "Net 15",
    "items": [
     {
@@ -945,6 +967,9 @@
   "arOverdue": 20250,
   "arCount": 11,
   "arDraftCount": 0,
+  "arRetainer": 0,
+  "arProject": 38375,
+  "arRetainerCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
   "monthlyNet": 6285.03
