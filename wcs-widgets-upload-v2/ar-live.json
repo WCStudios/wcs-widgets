@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T19:25:09.650Z",
+ "updated": "2026-12-23T20:06:59.548Z",
  "source": "worker",
- "nextNumber": "202",
+ "nextNumber": "203",
  "ar": [
   {
    "notionPageId": "43a421ef-c766-81e3-92d9-f1ec8ca20698",
@@ -301,6 +301,34 @@
    "daysOverdue": 43,
    "bucket": "31-60 days",
    "notionUrl": "https://app.notion.com/405421efc76681bc8a38c37d88466275",
+   "pdfUrl": null,
+   "pdfSource": "live"
+  },
+  {
+   "notionPageId": "43f421ef-c766-8144-8130-d58f5ad1a18f",
+   "name": "Pulltab Sports - Invoice 0202 - 2026 USHL WJC Ad Spots",
+   "client": "Pulltab Sports",
+   "project": "2026 USHL WJC Ad Spots",
+   "kind": "project",
+   "period": null,
+   "terms": "Net 15",
+   "items": [
+    {
+     "description": "Editing and post production",
+     "detail": "Post production of 3 ad spots \n4K, Social and Broadcast deliverables for each",
+     "qty": 13,
+     "unit": "hr",
+     "rate": 150
+    }
+   ],
+   "threaded": false,
+   "amount": 1950,
+   "status": "Draft",
+   "invoiceDate": "2026-12-23",
+   "dueDate": "2027-01-07",
+   "daysOverdue": 0,
+   "bucket": "Not yet due",
+   "notionUrl": "https://app.notion.com/43f421efc76681448130d58f5ad1a18f",
    "pdfUrl": null,
    "pdfSource": "live"
   },
@@ -939,7 +967,7 @@
  "arAging": [
   {
    "bucket": "Not yet due",
-   "amount": 18125
+   "amount": 20075
   },
   {
    "bucket": "61-90 days",
@@ -953,7 +981,7 @@
  "arByClient": [
   {
    "client": "Pulltab Sports",
-   "amount": 36750
+   "amount": 38700
   },
   {
    "client": "Minnesota Wild",
@@ -961,14 +989,14 @@
   }
  ],
  "summary": {
-  "arTotal": 38375,
+  "arTotal": 40325,
   "arSent": 38375,
-  "arDraft": 0,
+  "arDraft": 1950,
   "arOverdue": 20250,
-  "arCount": 11,
-  "arDraftCount": 0,
+  "arCount": 12,
+  "arDraftCount": 1,
   "arRetainer": 0,
-  "arProject": 38375,
+  "arProject": 40325,
   "arRetainerCount": 0,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
