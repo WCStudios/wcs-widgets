@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:01:19.861Z",
+ "updated": "2026-12-23T06:56:29.031Z",
  "source": "worker",
  "tasks": {
   "open": 25,
@@ -14,6 +14,14 @@
  "pings": [
   {
    "kind": "review",
+   "who": "Tradition Companies",
+   "what": "is reviewing",
+   "task": "TC - 2026 Leadership Dinner Interviews (Boketto)",
+   "id": "417421efc7668145a5bed548ff68cd3a",
+   "ago": "today"
+  },
+  {
+   "kind": "review",
    "who": "Pulltab Sports",
    "what": "is reviewing",
    "task": "USHL - 26/27 USHL Anthem Video",
@@ -26,14 +34,6 @@
    "what": "delivered",
    "task": "MN Wild - 2026 SIF Gala Video",
    "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "9d"
-  },
-  {
-   "kind": "del",
-   "who": "Minnesota Wild",
-   "what": "delivered",
-   "task": "MN Wild - 2026 Service First Winners Video",
-   "id": "413421efc76681bb8c6be2a8784765ed",
    "ago": "9d"
   }
  ],
