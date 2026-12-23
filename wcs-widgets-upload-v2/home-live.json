@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:56:29.031Z",
+ "updated": "2026-12-23T07:56:37.297Z",
  "source": "worker",
  "tasks": {
   "open": 25,
@@ -16,6 +16,14 @@
    "kind": "review",
    "who": "Tradition Companies",
    "what": "is reviewing",
+   "task": "TC - 2026 Holiday Party",
+   "id": "3e2421efc76681a9975bd4ed0acdd320",
+   "ago": "today"
+  },
+  {
+   "kind": "review",
+   "who": "Tradition Companies",
+   "what": "is reviewing",
    "task": "TC - 2026 Leadership Dinner Interviews (Boketto)",
    "id": "417421efc7668145a5bed548ff68cd3a",
    "ago": "today"
@@ -27,14 +35,6 @@
    "task": "USHL - 26/27 USHL Anthem Video",
    "id": "420421efc76680b3a1a9c4a8dc4a8a54",
    "ago": "8d"
-  },
-  {
-   "kind": "del",
-   "who": "Minnesota Wild",
-   "what": "delivered",
-   "task": "MN Wild - 2026 SIF Gala Video",
-   "id": "436421efc766808d8737fb4a52050eab",
-   "ago": "9d"
   }
  ],
  "nextShoot": {
