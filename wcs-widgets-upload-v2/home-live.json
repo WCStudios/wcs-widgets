@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T06:04:51.513Z",
+ "updated": "2026-12-26T06:04:54.585Z",
  "source": "worker",
  "tasks": {
   "open": 24,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "GameFace Series | Presented by TRIA",
   "id": "2087f6a12bf144569ba19314e72016c2",
-  "days": 242
+  "days": 243
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "GameFace Series | Presented by TRIA",
    "id": "2087f6a12bf144569ba19314e72016c2",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "TC - 2026 Holiday Party",
    "id": "3e2421efc76681a9975bd4ed0acdd320",
-   "ago": "1d"
+   "ago": "2d"
   },
   {
    "kind": "del",
@@ -34,7 +34,7 @@
    "what": "delivered",
    "task": "TC - 2026 Leadership Dinner Interviews (Boketto)",
    "id": "417421efc7668145a5bed548ff68cd3a",
-   "ago": "1d"
+   "ago": "2d"
   }
  ],
  "nextShoot": {
