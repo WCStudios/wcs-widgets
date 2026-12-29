@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:00:11.249Z",
+ "updated": "2026-12-29T06:00:19.499Z",
  "source": "worker",
  "tasks": {
   "open": 24,
@@ -9,7 +9,7 @@
  "mostOverdue": {
   "name": "GameFace Series | Presented by TRIA",
   "id": "2087f6a12bf144569ba19314e72016c2",
-  "days": 245
+  "days": 246
  },
  "pings": [
   {
@@ -18,7 +18,7 @@
    "what": "is reviewing",
    "task": "GameFace Series | Presented by TRIA",
    "id": "2087f6a12bf144569ba19314e72016c2",
-   "ago": "4d"
+   "ago": "5d"
   },
   {
    "kind": "del",
@@ -26,7 +26,7 @@
    "what": "delivered",
    "task": "TC - 2026 Holiday Party",
    "id": "3e2421efc76681a9975bd4ed0acdd320",
-   "ago": "4d"
+   "ago": "5d"
   },
   {
    "kind": "del",
@@ -34,13 +34,13 @@
    "what": "delivered",
    "task": "TC - 2026 Leadership Dinner Interviews (Boketto)",
    "id": "417421efc7668145a5bed548ff68cd3a",
-   "ago": "4d"
+   "ago": "5d"
   }
  ],
  "nextShoot": {
-  "name": "Walser - 2026 Invitational Hockey Tourney (Photo + Video)",
-  "id": "413421efc76681f9ae30c373ec9e3e7c",
-  "date": "2026-12-28",
+  "name": "MN Hockey - 2027 Girls Banquet",
+  "id": "3cf421efc766804093c9f7bc9bd07aa6",
+  "date": "2027-02-23",
   "time": null
  }
 }
