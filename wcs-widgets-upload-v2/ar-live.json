@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T00:00:20.449Z",
+ "updated": "2027-01-01T14:02:50.299Z",
  "source": "worker",
- "nextNumber": "203",
+ "nextNumber": "204",
  "ar": [
   {
    "notionPageId": "43a421ef-c766-81e3-92d9-f1ec8ca20698",
@@ -274,6 +274,35 @@
    "daysOverdue": 87,
    "bucket": "61-90 days",
    "notionUrl": "https://app.notion.com/3e2421efc766811fbfd2d24dec51ff21",
+   "pdfUrl": null,
+   "pdfSource": "live"
+  },
+  {
+   "notionPageId": "448421ef-c766-81c9-9398-f3716e864736",
+   "name": "Tripine Creative - Invoice 0203 - Tripine Creative X WCStudios",
+   "client": "Tripine Creative",
+   "project": "Tripine Creative X WCStudios",
+   "kind": "retainer",
+   "period": "Jan 1 – 14, 2027",
+   "terms": "Net 10",
+   "items": [
+    {
+     "description": "Monthly Retainer - Jan 1 – 14, 2027",
+     "detail": "• Facilitate production for Walser Automotive and Tradition Companies.",
+     "qty": 1,
+     "unit": null,
+     "rate": 2375
+    }
+   ],
+   "threaded": true,
+   "order": null,
+   "amount": 2375,
+   "status": "Sent",
+   "invoiceDate": "2027-01-01",
+   "dueDate": "2027-01-11",
+   "daysOverdue": 0,
+   "bucket": "Not yet due",
+   "notionUrl": "https://app.notion.com/448421efc76681c99398f3716e864736",
    "pdfUrl": null,
    "pdfSource": "live"
   },
@@ -979,7 +1008,7 @@
  "arAging": [
   {
    "bucket": "Not yet due",
-   "amount": 20075
+   "amount": 22450
   },
   {
    "bucket": "61-90 days",
@@ -996,20 +1025,24 @@
    "amount": 38700
   },
   {
+   "client": "Tripine Creative",
+   "amount": 2375
+  },
+  {
    "client": "Minnesota Wild",
    "amount": 1625
   }
  ],
  "summary": {
-  "arTotal": 40325,
-  "arSent": 21875,
+  "arTotal": 42700,
+  "arSent": 24250,
   "arDraft": 18450,
   "arOverdue": 20250,
-  "arCount": 12,
+  "arCount": 13,
   "arDraftCount": 5,
-  "arRetainer": 0,
+  "arRetainer": 2375,
   "arProject": 40325,
-  "arRetainerCount": 0,
+  "arRetainerCount": 1,
   "monthlyBurn": 7214.97,
   "mrr": 13500,
   "monthlyNet": 6285.03
